@@ -231,12 +231,12 @@ function render(){
  document.querySelectorAll('[data-wa]').forEach(e=>{e.href=wa});
  document.querySelectorAll('[data-tt]').forEach(e=>{e.href=k.tt});
  $('h1').textContent=v.h1;$('hp').textContent=v.hp;$('cnt').textContent=k.items.length;
- const hero=$('hero');hero.src='img/'+k.items[0].i+'.jpg';hero.alt=k.items[0][L].n;
+ const hero=$('hero');hero.src='img/'+(k.hero||k.items[0].i)+'.jpg';hero.alt=k.items[0][L].n;
  lb.textContent=d.lang;lb.lang=L==='ar'?'en':'ar';
  $('items').innerHTML=k.items.map(x=>{const t=x[L];return `<article class="item" data-s="${esc(t.n+' '+x.c+' '+t.f)}"><img src="img/${x.i}.jpg" alt="${esc(t.n)}" loading="lazy"${x.w?' class="wide"':''}><div class="txt"><div class="top"><div><h3>${esc(t.n)}</h3>${x.c?`<div class="code"><bdi dir="ltr">${esc(x.c)}</bdi></div>`:''}</div><div class="pm"><b>${esc(d.pm)}</b> ${esc(t.pm)}</div></div><div class="fab"><div><b>${esc(d.F)}</b>${esc(t.f)}</div><div><b>${esc(d.A)}</b>${esc(t.a)}</div><div><b>${esc(d.B)}</b>${esc(t.b)}</div></div></div></article>`}).join('');
  const others=ORDER.filter(x=>x!==P);
  $('more').hidden=!others.length;
- $('cards').innerHTML=others.map(x=>{const o=K[x],t=o[L];return `<a class="card" href="#${x}${L==='en'?'-en':''}"><img src="img/${o.items[0].i}.jpg" alt="${esc(t.name)}" loading="lazy"><div><h3>${esc(t.name)}</h3><p>${o.items.length} ${esc(d.items)} · ${esc(t.short)}</p><span>${esc(d.view)}</span></div></a>`}).join('');
+ $('cards').innerHTML=others.map(x=>{const o=K[x],t=o[L];return `<a class="card" href="#${x}${L==='en'?'-en':''}"><img src="img/${o.hero||o.items[0].i}.jpg" alt="${esc(t.name)}" loading="lazy"><div><h3>${esc(t.name)}</h3><p>${o.items.length} ${esc(d.items)} · ${esc(t.short)}</p><span>${esc(d.view)}</span></div></a>`}).join('');
 }
 render();
 window.addEventListener('hashchange',()=>{const [k,l]=parse();const changed=k!==P;P=k;L=l;render();if(changed)window.scrollTo(0,0)});
