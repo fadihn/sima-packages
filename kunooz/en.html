@@ -95,7 +95,12 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .chips button{font:700 14px Almarai,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:42px;cursor:pointer;display:flex;gap:8px;align-items:center;transition:border-color .3s,transform .3s var(--ease)}
 .chips button span{color:var(--gold)}
 .chips button:hover{border-color:var(--gold);transform:translateY(-2px)}
-@media(max-width:700px){.tip{display:none}.stage3{height:min(46vh,360px)}}
+.cap3{position:absolute;z-index:3;left:50%;bottom:10px;transform:translate(-50%,10px);width:min(560px,92%);background:rgba(20,30,46,.92);border:1px solid var(--line);border-radius:10px;padding:10px 16px;text-align:start;opacity:0;transition:opacity .4s,transform .5s var(--ease);pointer-events:none;cursor:pointer}
+.cap3.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.cap3 b{display:block;color:var(--gold);font-size:19px;line-height:1.4}
+.cap3 p{margin:2px 0 0;font-size:14px;line-height:1.65;color:var(--mute)}
+.ctl #tour[hidden]{display:none}
+@media(max-width:700px){.tip{display:none}.cap3 p{display:none}.stage3{height:min(46vh,360px)}}
 </style>
 <section class="box3" id="box3"><div class="wrap">
   <span class="lab rv">Explore the case</span>
@@ -105,9 +110,11 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     <canvas id="gl" role="img" aria-label="3D model of the case"></canvas>
     <div class="load" id="load">Loading the 3D model…</div>
     <div class="tip" id="tip"></div>
+    <div class="cap3" id="cap3" role="button" tabindex="0"></div>
   </div>
   <div class="ctl">
     <button id="tgl" data-o="Open the case" data-c="Close the case">Open the case</button>
+    <button id="tour" hidden>Landmarks tour</button>
     <div class="fin fin3" id="fin3" role="group" aria-label="Finish">
       <button data-f="gold" aria-pressed="true"><i style="background:linear-gradient(135deg,#f3d58a,#b8862f)"></i>Gold</button>
       <button data-f="silver" aria-pressed="false"><i style="background:linear-gradient(135deg,#f2f2f2,#8d9399)"></i>Silver</button>
@@ -334,7 +341,7 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 const KZ=window.KZ, $=s=>document.querySelector(s);
-const wrap=$('#stage3'), cv=$('#gl'), load=$('#load'), tip=$('#tip'), tgl=$('#tgl');
+const wrap=$('#stage3'), cv=$('#gl'), load=$('#load'), tip=$('#tip'), tgl=$('#tgl'), tourB=$('#tour'), cap3=$('#cap3');
 const NODE={baghdeer:'Baghdeer',rijal:'Rijal',farid:'Farid',mashrabiya:'Mashrabiyah',turaif:'Turaif'};
 /* ألوان التشطيب كما في ملفات GLB الأصلية (قيم خطية) */
 const FIN={gold:{c:[1,.59,.235],e:[.62,.3658,.1457]},silver:{c:[.88,.91,.96],e:[.546,.564,.595]},bronze:{c:[.78,.32,.135],e:[.484,.198,.084]}};
@@ -377,7 +384,7 @@ function velvetNormal(){const N=256,h=new Float32Array(N*N);for(let i=0;i<N*N;i+
   const t=bumpToNormal(o,N,3);t.repeat.set(14,14);return t}
 
 const group=new THREE.Group(); scene.add(group);
-let mixer,act,dur=3,pieces=[],reliefs=[],ready=false,lift=null,dispY=0,caseMats=[],caseObj=null;
+let mixer,act,dur=3,pieces=[],reliefs=[],ready=false,lift=null,dispY=0,caseMats=[],caseObj=null,easel=null;
 const loader=new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
 loader.load('kunooz.json',g=>{
   const root=g.scene; group.add(root);
@@ -394,7 +401,8 @@ loader.load('kunooz.json',g=>{
   if(caseN){caseN.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.userData.op=o.material.opacity;o.material.userData.tr=o.material.transparent;caseMats.push(o.material)}});caseObj=caseN}
   /* اللوحة الداخلية: محور عند حافتها الأمامية لترتفع وتميل نحو الزائر */
   const disp=root.getObjectByName('Display');
-  if(disp){const piv=new THREE.Group();piv.position.set(0,disp.position.y,.068);disp.parent.add(piv);piv.attach(disp);lift=piv;dispY=piv.position.y}
+  if(disp){const piv=new THREE.Group();piv.position.set(0,disp.position.y,.0625);disp.parent.add(piv);piv.attach(disp);lift=piv;dispY=piv.position.y}
+  easel=root.getObjectByName('Easel');
   pieces=KZ.L.map((l,i)=>{const o=root.getObjectByName(NODE[l.k]);
     o.traverse(m=>{if(m.isMesh&&m.material.name.startsWith('Relief_')&&m.material.name!=='Relief_edges'){m.material=m.material.clone();reliefs.push(m.material)}});
     const mats=[];o.traverse(m=>{if(m.isMesh)mats.push(m.material)});
@@ -412,8 +420,18 @@ function fitDist(base){const hf=2*Math.atan(Math.tan(THREE.MathUtils.degToRad(ca
 
 /* الفتح والإغلاق */
 let open=0, wantOpen=false, idle=true;
-function setOpen(v){wantOpen=v;tgl.textContent=v?tgl.dataset.c:tgl.dataset.o;tgl.setAttribute('aria-pressed',v);if(!v)hover(-1);wake()}
-tgl.addEventListener('click',()=>{idle=false;if(!wantOpen){yaw=Math.round(yaw/(2*Math.PI))*2*Math.PI;pitch=.42}else{pitch=.6}setOpen(!wantOpen)});
+function setOpen(v){if(!v)stopTour();toured=false;wantOpen=v;tourB.hidden=true;tgl.textContent=v?tgl.dataset.c:tgl.dataset.o;tgl.setAttribute('aria-pressed',v);if(!v)hover(-1);wake()}
+tgl.addEventListener('click',()=>{idle=false;if(!wantOpen){yaw=Math.round(yaw/(2*Math.PI))*2*Math.PI;pitch=.3}else{pitch=.6}setOpen(!wantOpen)});
+
+/* الجولة التلقائية بين المعالم */
+let tourOn=false,tour=-1,tourT=0,toured=false;
+function startTour(){if(open<1)return;tourOn=true;tour=0;tourT=0;yaw=Math.round(yaw/(2*Math.PI))*2*Math.PI;pitch=.32;showCap(0);tourB.hidden=true;wake()}
+function stopTour(){if(!tourOn)return;tourOn=false;tour=-1;cap3.classList.remove('on');hover(-1);if(wantOpen)tourB.hidden=false;wake()}
+function showCap(i){const l=KZ.L[i];let t=l.t;if(t.length>130){t=t.slice(0,130);t=t.slice(0,t.lastIndexOf(' '))+'…'}
+  cap3.innerHTML='<span class="lab"></span><b></b><p></p>';cap3.children[0].textContent=l.reg;cap3.children[1].textContent=l.n;cap3.children[2].textContent=t;cap3.classList.add('on');hover(i);tip.classList.remove('on')}
+tourB.addEventListener('click',startTour);
+cap3.addEventListener('click',()=>{if(tour>=0)KZ.show(tour)});
+cv.addEventListener('pointerdown',()=>stopTour());
 
 /* السحب للتدوير */
 let yaw=-.5,pitch=.6,yawV=-.5,pitchV=.6,drag=null;
@@ -432,13 +450,14 @@ function pick(e){if(!ready||open<.97){hover(-1);return -1}const r=cv.getBounding
   const hits=ray.intersectObjects(pieces.map(p=>p.o),true);let i=-1;
   if(hits.length){let o=hits[0].object;while(o&&i<0){i=pieces.findIndex(p=>p.o===o);o=o.parent}}
   hover(i);return i}
-function hover(i){if(i===hot)return;hot=i;cv.classList.toggle('pt',i>=0);tip.classList.toggle('on',i>=0);if(i>=0)tip.textContent=KZ.L[i].n;wake()}
+function hover(i){if(i===hot)return;hot=i;cv.classList.toggle('pt',i>=0);tip.classList.toggle('on',i>=0);if(i>=0)tip.textContent=KZ.L[i].n;if(tourOn)tip.classList.remove('on');wake()}
 
 /* الرسم عند الحاجة فقط */
 let raf=0,visible=true,last=performance.now();
 new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible){last=performance.now();wake()}}).observe(wrap);
 function wake(){if(!raf&&visible)raf=requestAnimationFrame(frame)}
-const tmp=new THREE.Vector3(), look=new THREE.Vector3();
+const tmp=new THREE.Vector3(), look=new THREE.Vector3(), lookV=new THREE.Vector3(0,.035,0), pc=new THREE.Vector3(); let dV=.7;
+const TH=1.134, PH=.809; /* ميل اللوحة وزاوية الحامل الخلفي (راديان) */
 const sm=t=>t*t*(3-2*t);
 function frame(now){raf=0;const dt=Math.min(.05,(now-last)/1000);last=now;if(!ready)return;let moving=false;
   const k=1-Math.pow(.002,dt);
@@ -448,15 +467,22 @@ function frame(now){raf=0;const dt=Math.min(.05,(now-last)/1000);last=now;if(!re
   const seg=(a,b)=>sm(Math.min(1,Math.max(0,(open-a)/(b-a))));
   act.time=seg(0,.32)*dur; mixer.update(0);
   const up=seg(.3,.58), down=seg(.62,1), fade=seg(.55,.85);
-  if(lift){lift.position.y=dispY+.075*up-.075*down+.004*down;lift.position.z=.068+.02*up-.02*down;lift.rotation.x=.42*seg(.45,.9)}
+  if(lift){lift.position.y=dispY+.075*up-(dispY+.075)*down;lift.rotation.x=TH*seg(.55,.92)}
+  if(easel)easel.rotation.x=PH*seg(.62,.97);
+  if(open>=1&&wantOpen&&!toured&&!tourOn){toured=true;setTimeout(()=>{if(wantOpen&&open>=1&&!drag)startTour()},700)}
+  if(open>=1&&wantOpen&&!tourOn&&toured)tourB.hidden=false;
+  if(tourOn){tourT+=dt;moving=true;if(tourT>4.2){tourT=0;if(tour>=KZ.L.length-1)stopTour();else{tour++;showCap(tour)}}}
   if(caseObj){caseObj.visible=fade<.999;caseObj.position.y=-.03*fade;
     caseMats.forEach(m=>{const t=fade>0;m.transparent=t||m.userData.tr;m.opacity=(m.userData.op??1)*(1-fade);m.depthWrite=!t||!m.userData.tr&&fade<.5;m.needsUpdate=m.userData.f!==t;m.userData.f=t})}
   if(idle&&!wantOpen){yaw+=dt*.25;moving=true}
   yawV+=(yaw-yawV)*k; pitchV+=(pitch-pitchV)*k; if(Math.abs(yaw-yawV)>1e-4||Math.abs(pitch-pitchV)>1e-4)moving=true;
   group.rotation.y=yawV;
-  const d=fitDist(.68-.12*seg(.55,1));
-  look.set(0,.035+.02*seg(.3,1),.02*seg(.55,1));
-  cam.position.set(0,look.y+Math.sin(pitchV)*d,Math.cos(pitchV)*d); cam.lookAt(look);
+  const st=seg(.55,1);
+  let d=fitDist(.68-.13*st);
+  look.set(0,.035+.025*st,.035*st);
+  if(tourOn&&tour>=0){pieces[tour].o.localToWorld(pc.set(0,.007,-.03));look.copy(pc);const hf=2*Math.atan(Math.tan(THREE.MathUtils.degToRad(cam.fov)/2)*cam.aspect);d=Math.max(.2,.06/Math.tan(hf/2))}
+  lookV.lerp(look,k); dV+=(d-dV)*k; if(lookV.distanceTo(look)>1e-4||Math.abs(d-dV)>1e-4)moving=true;
+  cam.position.set(lookV.x,lookV.y+Math.sin(pitchV)*dV,lookV.z+Math.cos(pitchV)*dV); cam.lookAt(lookV);
   pieces.forEach(p=>{const tg=p.i===hot?1:0;if(p.lift>1)p.lift=Math.max(tg,p.lift-dt*3);else p.lift+=(tg-p.lift)*k;
     p.glow+=(tg-p.glow)*k; if(Math.abs(tg-p.glow)>1e-3||Math.abs(tg-p.lift)>1e-3)moving=true;
     p.o.position.y=p.y0+p.lift*.007;
