@@ -100,7 +100,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 <section class="box3" id="box3"><div class="wrap">
   <span class="lab rv">Explore the case</span>
   <h2 class="rv" style="--d:1">Open it and turn it yourself</h2>
-  <p class="hint rv" style="--d:2">Hover over the case to open it, drag to turn it, and click any model to discover its story.</p>
+  <p class="hint rv" style="--d:2">Drag to turn the case, press “Open the case” to bring out the display stand, then click any model to discover its story.</p>
   <div class="stage3" id="stage3">
     <canvas id="gl" role="img" aria-label="3D model of the case"></canvas>
     <div class="load" id="load">Loading the 3D model…</div>
@@ -377,7 +377,7 @@ function velvetNormal(){const N=256,h=new Float32Array(N*N);for(let i=0;i<N*N;i+
   const t=bumpToNormal(o,N,3);t.repeat.set(14,14);return t}
 
 const group=new THREE.Group(); scene.add(group);
-let mixer,act,dur=3,pieces=[],reliefs=[],ready=false,lift=null,dispY=0;
+let mixer,act,dur=3,pieces=[],reliefs=[],ready=false,lift=null,dispY=0,caseMats=[],caseObj=null;
 const loader=new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
 loader.load('kunooz.json',g=>{
   const root=g.scene; group.add(root);
@@ -389,6 +389,9 @@ loader.load('kunooz.json',g=>{
         sheen:1,sheenColor:new THREE.Color().setRGB(.075,.085,.13),sheenRoughness:.5,normalMap:vt,normalScale:new THREE.Vector2(.35,.35),side:THREE.DoubleSide})}
     if(m.name==='Relief_edges'&&!reliefs.includes(m))reliefs.push(m);
   });
+  /* مواد العلبة منفصلة حتى تختفي العلبة وحدها وتبقى لوحة العرض */
+  const caseN=root.getObjectByName('Case');
+  if(caseN){caseN.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.userData.op=o.material.opacity;o.material.userData.tr=o.material.transparent;caseMats.push(o.material)}});caseObj=caseN}
   /* اللوحة الداخلية: محور عند حافتها الأمامية لترتفع وتميل نحو الزائر */
   const disp=root.getObjectByName('Display');
   if(disp){const piv=new THREE.Group();piv.position.set(0,disp.position.y,.068);disp.parent.add(piv);piv.attach(disp);lift=piv;dispY=piv.position.y}
@@ -410,8 +413,7 @@ function fitDist(base){const hf=2*Math.atan(Math.tan(THREE.MathUtils.degToRad(ca
 /* الفتح والإغلاق */
 let open=0, wantOpen=false, idle=true;
 function setOpen(v){wantOpen=v;tgl.textContent=v?tgl.dataset.c:tgl.dataset.o;tgl.setAttribute('aria-pressed',v);if(!v)hover(-1);wake()}
-tgl.addEventListener('click',()=>{idle=false;setOpen(!wantOpen)});
-wrap.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){idle=false;setOpen(true)}});
+tgl.addEventListener('click',()=>{idle=false;if(!wantOpen){yaw=Math.round(yaw/(2*Math.PI))*2*Math.PI;pitch=.42}else{pitch=.6}setOpen(!wantOpen)});
 
 /* السحب للتدوير */
 let yaw=-.5,pitch=.6,yawV=-.5,pitchV=.6,drag=null;
@@ -422,11 +424,11 @@ addEventListener('pointermove',e=>{
   else if(e.pointerType==='mouse'&&e.target===cv)pick(e);
 });
 addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;cv.classList.remove('drag');
-  if(d.moved<6){if(!wantOpen){setOpen(true);return}const i=pick(e);if(i>=0&&open>.9){pieces[i].lift=1.6;wake();setTimeout(()=>KZ.show(i),220)}}});
+  if(d.moved<6){const i=pick(e);if(i>=0&&open>.97){pieces[i].lift=1.6;wake();setTimeout(()=>KZ.show(i),220)}}});
 cv.addEventListener('pointerleave',()=>{if(!drag)hover(-1)});
 
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2();let hot=-1;
-function pick(e){if(!ready||open<.9){hover(-1);return -1}const r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,cam);
+function pick(e){if(!ready||open<.97){hover(-1);return -1}const r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,cam);
   const hits=ray.intersectObjects(pieces.map(p=>p.o),true);let i=-1;
   if(hits.length){let o=hits[0].object;while(o&&i<0){i=pieces.findIndex(p=>p.o===o);o=o.parent}}
   hover(i);return i}
@@ -441,14 +443,19 @@ const sm=t=>t*t*(3-2*t);
 function frame(now){raf=0;const dt=Math.min(.05,(now-last)/1000);last=now;if(!ready)return;let moving=false;
   const k=1-Math.pow(.002,dt);
   // الفتح بسرعة ثابتة: القفل والغطاء أولًا ثم ترتفع اللوحة
-  const prev=open; open+=Math.sign((wantOpen?1:0)-open)*dt/1.8; open=Math.max(0,Math.min(1,open)); if(open!==prev)moving=true;
-  act.time=Math.min(1,open/.65)*dur; mixer.update(0);
-  if(lift){const s=sm(Math.max(0,(open-.55)/.45));lift.position.y=dispY+.02*s;lift.rotation.x=.42*s}
+  const prev=open; open+=Math.sign((wantOpen?1:0)-open)*dt/3.2; open=Math.max(0,Math.min(1,open)); if(open!==prev)moving=true;
+  // 1) القفل والغطاء  2) تخرج لوحة العرض من العلبة  3) تختفي العلبة وتستقر اللوحة مائلة كستاند
+  const seg=(a,b)=>sm(Math.min(1,Math.max(0,(open-a)/(b-a))));
+  act.time=seg(0,.32)*dur; mixer.update(0);
+  const up=seg(.3,.58), down=seg(.62,1), fade=seg(.55,.85);
+  if(lift){lift.position.y=dispY+.075*up-.075*down+.004*down;lift.position.z=.068+.02*up-.02*down;lift.rotation.x=.42*seg(.45,.9)}
+  if(caseObj){caseObj.visible=fade<.999;caseObj.position.y=-.03*fade;
+    caseMats.forEach(m=>{const t=fade>0;m.transparent=t||m.userData.tr;m.opacity=(m.userData.op??1)*(1-fade);m.depthWrite=!t||!m.userData.tr&&fade<.5;m.needsUpdate=m.userData.f!==t;m.userData.f=t})}
   if(idle&&!wantOpen){yaw+=dt*.25;moving=true}
   yawV+=(yaw-yawV)*k; pitchV+=(pitch-pitchV)*k; if(Math.abs(yaw-yawV)>1e-4||Math.abs(pitch-pitchV)>1e-4)moving=true;
   group.rotation.y=yawV;
-  const d=fitDist(.68-.04*open);
-  look.set(0,.035+.035*open,0);
+  const d=fitDist(.68-.12*seg(.55,1));
+  look.set(0,.035+.02*seg(.3,1),.02*seg(.55,1));
   cam.position.set(0,look.y+Math.sin(pitchV)*d,Math.cos(pitchV)*d); cam.lookAt(look);
   pieces.forEach(p=>{const tg=p.i===hot?1:0;if(p.lift>1)p.lift=Math.max(tg,p.lift-dt*3);else p.lift+=(tg-p.lift)*k;
     p.glow+=(tg-p.glow)*k; if(Math.abs(tg-p.glow)>1e-3||Math.abs(tg-p.lift)>1e-3)moving=true;
