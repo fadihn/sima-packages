@@ -66,88 +66,67 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   <h1 class="rv" style="--d:1">كنوز السعودية</h1>
   <p class="rv" style="--d:2">خمسة مجسمات لأبرز المعالم والعناصر المعمارية التراثية في المملكة، بتشطيب ذهبي معتّق يدويًا، محفوظة في علبة جلد سوداء بغطاء أكريلك. من تصميم سمة وتصنيعها.</p>
   <div class="stats rv" style="--d:3"><div><b>5</b><span>معالم تراثية</span></div><div><b>5</b><span>مناطق من المملكة</span></div><div><b>1</b><span>علبة عرض فاخرة</span></div></div>
-  <div class="cue rv" style="--d:4"><i aria-hidden="true"></i>مرّر لتفتح العلبة</div>
+  <div class="cue rv" style="--d:4"><i aria-hidden="true"></i>مرّر لاكتشاف العلبة</div>
 </div></section>
 
 <style>
-/* مشهد الفتح مع التمرير */
-.scrub{position:relative;height:300vh}
-.sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
-.cap{position:relative;height:96px;width:100%;text-align:center}
-.cap div{position:absolute;inset:0 20px;opacity:0;transform:translateY(12px);transition:opacity .6s var(--ease),transform .6s var(--ease);pointer-events:none}
-.cap div.on{opacity:1;transform:none}
-.cap h2{font-size:clamp(24px,3.4vw,38px);margin-top:4px}
-.cap p{margin:2px 0 0;color:var(--mute);font-size:15px}
-.stage{position:relative;transform:rotate(1.4deg);width:min(94vw,1080px,calc((100vh - 260px)*1000/501));aspect-ratio:1000/501}
-.stage::before{content:"";position:absolute;inset:-12% -6%;z-index:-1;background:radial-gradient(50% 50% at 50% 55%,rgba(51,85,173,.55),transparent 70%)}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
-/* الطبقة التفاعلية: القاعدة بدون القطع + القطع منفصلة */
-.play{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s ease;perspective:900px}
-.play.on{opacity:1;pointer-events:auto}
-.play>img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
-.pc{position:absolute;padding:0;border:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .5s var(--ease),filter .4s ease;-webkit-tap-highlight-color:transparent}
-.pc img{width:100%;height:100%;transition:filter .4s ease}
-.pc .sh{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;background:linear-gradient(115deg,transparent 35%,rgba(255,244,214,.85) 50%,transparent 65%);background-size:250% 100%;background-position:120% 0;opacity:0}
-.pc .tag{position:absolute;bottom:100%;left:50%;transform:translate(-50%,8px);white-space:nowrap;background:var(--card);border:1px solid var(--gold);color:var(--gold);font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;opacity:0;transition:opacity .35s,transform .45s var(--ease);pointer-events:none}
-.pc .num{position:absolute;top:-6px;inset-inline-end:-6px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:13px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(212,195,147,.6);animation:ping 2.4s infinite;transition:opacity .3s}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(212,195,147,.6)}75%,100%{box-shadow:0 0 0 10px rgba(212,195,147,0)}}
-.pc:hover,.pc:focus-visible,.pc.hot{transform:translateY(-9%) scale(1.14) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));z-index:3;outline:none}
-.pc:hover img,.pc:focus-visible img,.pc.hot img{filter:drop-shadow(0 14px 14px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(212,195,147,.55))}
-.pc:hover .sh,.pc:focus-visible .sh,.pc.hot .sh{animation:shine 1.1s ease forwards}
-@keyframes shine{0%{opacity:0;background-position:120% 0}30%{opacity:1}100%{opacity:0;background-position:-30% 0}}
-.pc:hover .tag,.pc:focus-visible .tag,.pc.hot .tag{opacity:1;transform:translate(-50%,-10px)}
-.pc:hover .num,.pc:focus-visible .num,.pc.hot .num{opacity:0}
-.play:has(.pc:hover) .pc:not(:hover){filter:brightness(.55) saturate(.7)}
-.under{margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:96px}
-.hint{color:var(--mute);font-size:15px;transition:opacity .4s}
-.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;opacity:0;transition:opacity .5s;pointer-events:none}
-.chips.on{opacity:1;pointer-events:auto}
+/* العلبة ثلاثية الأبعاد: تتحكم بها بالماوس */
+.box3{padding-block:clamp(20px,3vw,40px) clamp(30px,4vw,60px);text-align:center}
+.box3 h2{font-size:clamp(26px,3.4vw,38px);margin-top:4px}
+.box3 .hint{margin:6px 0 0;color:var(--mute);font-size:15px}
+.stage3{position:relative;width:min(100%,1100px);margin:10px auto 0;height:clamp(340px,62vh,640px)}
+.stage3::before{content:"";position:absolute;inset:4% 8%;z-index:0;background:radial-gradient(50% 50% at 50% 55%,rgba(51,85,173,.5),transparent 70%);pointer-events:none}
+.stage3 canvas{position:relative;z-index:1;display:block;width:100%;height:100%;touch-action:pan-y;outline:none;cursor:grab}
+.stage3 canvas.drag{cursor:grabbing}.stage3 canvas.pt{cursor:pointer}
+.stage3 .fb{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+.load{position:absolute;inset:0;display:grid;place-items:center;z-index:2;color:var(--mute);font-size:14px;transition:opacity .5s;pointer-events:none}
+.load.done{opacity:0}
+.tip{position:absolute;z-index:3;left:0;top:0;transform:translate(-50%,-100%);white-space:nowrap;background:var(--card);border:1px solid var(--gold);color:var(--gold);font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .25s}
+.tip.on{opacity:1}
+.ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.ctl button,.fin button{display:inline-flex;align-items:center;gap:8px;font:700 14px Almarai,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:0 16px;min-height:42px;cursor:pointer;transition:border-color .3s}
+.ctl button:hover,.fin button:hover,.fin button[aria-pressed="true"]{border-color:var(--gold)}
+.ctl #tgl{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.fin{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.fin button{padding:0 16px 0 12px}
+.fin button i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.fin3{justify-content:center;margin-top:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 .chips button{font:700 14px Almarai,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:42px;cursor:pointer;display:flex;gap:8px;align-items:center;transition:border-color .3s,transform .3s var(--ease)}
 .chips button span{color:var(--gold)}
 .chips button:hover{border-color:var(--gold);transform:translateY(-2px)}
-.bar{width:min(320px,60vw);height:3px;border-radius:3px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--gold)}
-@media(max-width:700px){.pc .tag{display:none}.pc .num{width:20px;height:20px;font-size:11px}.cap{height:84px}}
+@media(max-width:700px){.tip{display:none}.stage3{height:min(46vh,360px)}}
 </style>
-<section class="scrub" id="scrub" aria-label="العلبة تنفتح مع التمرير">
-  <div class="sticky">
-    <div class="cap" aria-live="polite">
-      <div data-a="0" data-b=".18"><span class="lab">العلبة</span><h2>جلد أسود وغطاء أكريلك</h2><p>فاترينة عرض جاهزة منذ اللحظة الأولى.</p></div>
-      <div data-a=".18" data-b=".62"><span class="lab">الفتح</span><h2>خمسة كنوز تحت الأكريلك الشفاف</h2><p>مجسمات بتشطيب ذهبي معتّق يدويًا.</p></div>
-      <div data-a=".62" data-b=".84"><span class="lab">العرض</span><h2>لوحة مائلة تقف لتعرض القطع</h2><p>تُرفع اللوحة فتصبح العلبة منصة عرض على المكتب.</p></div>
-      <div data-a=".84" data-b="1.01"><span class="lab">اكتشف</span><h2>مرّر الفأرة على أي مجسم</h2><p>واضغط عليه لتتعرّف على قصة المعلم.</p></div>
-    </div>
-    <div class="stage" id="stage">
-      <canvas id="cv" width="1000" height="501" role="img" aria-label="العلبة تنفتح وتُرفع لوحة المجسمات"></canvas>
-      <div class="play" id="play">
-        <img src="p/base-empty.webp" alt="" aria-hidden="true">
-        <div id="pcs"></div>
-      </div>
-    </div>
-    <div class="under">
-      <div class="chips" id="chips"></div>
-      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+<section class="box3" id="box3"><div class="wrap">
+  <span class="lab rv">اكتشف العلبة</span>
+  <h2 class="rv" style="--d:1">افتحها ودوّرها بنفسك</h2>
+  <p class="hint rv" style="--d:2">مرّر الماوس فوق العلبة لتنفتح، واسحب لتدويرها، واضغط على أي مجسم لتتعرّف على قصته.</p>
+  <div class="stage3" id="stage3">
+    <canvas id="gl" role="img" aria-label="مجسم ثلاثي الأبعاد للعلبة"></canvas>
+    <div class="load" id="load">جارٍ تحميل المجسم…</div>
+    <div class="tip" id="tip"></div>
+  </div>
+  <div class="ctl">
+    <button id="tgl" data-o="افتح العلبة" data-c="أغلق العلبة">افتح العلبة</button>
+    <div class="fin fin3" id="fin3" role="group" aria-label="لون التشطيب">
+      <button data-f="gold" aria-pressed="true"><i style="background:linear-gradient(135deg,#f3d58a,#b8862f)"></i>ذهبي</button>
+      <button data-f="silver" aria-pressed="false"><i style="background:linear-gradient(135deg,#f2f2f2,#8d9399)"></i>فضي</button>
+      <button data-f="bronze" aria-pressed="false"><i style="background:linear-gradient(135deg,#c9955a,#6e4a24)"></i>برونزي</button>
     </div>
   </div>
-</section>
+  <div class="chips" id="chips"></div>
+</div></section>
 
 <style>
 /* اللوحة عن قرب */
 .close{padding-block:clamp(50px,7vw,100px)}
 .close h2,.fabs h2,.specs h2{font-size:clamp(28px,3.6vw,42px)}
 .lead{margin:10px 0 0;max-width:44em}
-.zoom{position:relative;margin-top:28px;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 26px rgba(51,85,173,.38);background:#e9eaec;cursor:zoom-in}
-.zoom img{width:100%;height:auto;transition:transform .5s var(--ease),opacity .5s ease;transform-origin:var(--zx,50%) var(--zy,50%)}
+.zoom{position:relative;margin-top:28px;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 26px rgba(51,85,173,.38);background:#e9eaec}
+.zoom img{width:100%;height:auto;transition:opacity .5s ease;opacity:0}
 .zoom img:not(:first-child){position:absolute;inset:0}
-.zoom img{opacity:0}.zoom img.on{opacity:1}
+.zoom img.on{opacity:1}
 .pid{margin-top:6px;color:var(--mute);font-size:15px}.pid bdi{color:var(--gold);font-weight:700}
-.fin{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.fin button{display:inline-flex;align-items:center;gap:8px;font:700 14px Almarai,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:0 16px 0 12px;min-height:42px;cursor:pointer;transition:border-color .3s}
-.fin button i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
-.fin button[aria-pressed="true"],.fin button:hover{border-color:var(--gold)}
-.zoom.on img{transform:scale(2.1)}
-.zoom .zh{position:absolute;bottom:12px;inset-inline-start:12px;background:rgba(20,30,46,.88);color:var(--ink);font-size:13px;padding:6px 12px;border-radius:999px;pointer-events:none;transition:opacity .3s}
-.zoom.on .zh{opacity:0}
 .marks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
 .marks button{font:700 14px Almarai,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 8px;min-height:44px;cursor:pointer;transition:border-color .3s,color .3s}
 .marks button:hover{border-color:var(--gold);color:var(--gold)}
@@ -156,7 +135,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 <section class="close"><div class="wrap">
   <h2 class="rv">تفاصيل المنتج</h2>
   <div class="pid rv" style="--d:1">رقم المنتج: <bdi dir="ltr">S-19300</bdi></div>
-  <div class="fin rv" style="--d:2" role="group" aria-label="لون التشطيب">
+  <div class="fin finD rv" style="--d:2" role="group" aria-label="لون التشطيب">
     <button data-f="gold" aria-pressed="true"><i style="background:linear-gradient(135deg,#f3d58a,#b8862f)"></i>ذهبي</button>
     <button data-f="silver" aria-pressed="false"><i style="background:linear-gradient(135deg,#f2f2f2,#8d9399)"></i>فضي</button>
     <button data-f="bronze" aria-pressed="false"><i style="background:linear-gradient(135deg,#c9955a,#6e4a24)"></i>برونزي</button>
@@ -164,8 +143,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   <div class="zoom rv" style="--d:3" id="zoom">
     <img data-f="gold" class="on" src="img/panel-gold.webp" alt="المجموعة بالتشطيب الذهبي" width="1800" height="792">
     <img data-f="silver" src="img/panel-silver.webp" alt="المجموعة بالتشطيب الفضي" width="1800" height="792" loading="lazy">
-    <img data-f="bronze" src="img/panel-bronze.webp" alt="المجموعة بالتشطيب البرونزي" width="1800" height="792" loading="lazy">
-    <span class="zh">مرّر للتكبير</span></div>
+    <img data-f="bronze" src="img/panel-bronze.webp" alt="المجموعة بالتشطيب البرونزي" width="1800" height="792" loading="lazy"></div>
   <div class="marks rv" style="--d:4" id="marks"></div>
 </div></section>
 
@@ -278,7 +256,6 @@ footer a:hover{text-decoration:underline}
 {
 const C='https://commons.wikimedia.org/wiki/Special:FilePath/';
 const bgUrl=l=>l.bg||(C+encodeURIComponent(l.img)+'?width=1600');
-const POS={"baghdeer": {"l": 11.06, "t": 35.14, "w": 12.64, "h": 36.26}, "rijal": {"l": 24.83, "t": 38.51, "w": 15.24, "h": 31.53}, "farid": {"l": 42.55, "t": 41.22, "w": 15.01, "h": 28.15}, "mashrabiya": {"l": 58.8, "t": 36.71, "w": 12.64, "h": 32.43}, "turaif": {"l": 73.02, "t": 40.54, "w": 17.04, "h": 27.25}};
 const L=[
  {k:'baghdeer',n:'الباقدير التراثي',en:'Heritage Baghdeer — Eastern Province',reg:'المنطقة الشرقية',
   t:'برج تهوية تقليدي كان يعلو البيوت القديمة في المنطقة الشرقية، يلتقط النسيم من أعلى ويوجّهه إلى داخل الغرف، فيلطّف حرارة الساحل ورطوبته دون أي طاقة.',
@@ -311,39 +288,9 @@ if(!reduce){let tk=0;const sy=()=>{document.documentElement.style.setProperty('-
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
-/* ---------- مشهد الفتح ---------- */
-const NO=15, oi=[], cv=$('#cv'), cx=cv.getContext('2d'), scrub=$('#scrub'), play=$('#play'), chips=$('#chips'), bar=$('#bar');
-const caps=[...document.querySelectorAll('.cap div')];
-for(let i=0;i<NO;i++){const im=new Image();im.src=`o/o${String(i).padStart(2,'0')}.webp`;im.onload=()=>draw(cur);oi.push(im)}
-const ok=im=>im&&im.complete&&im.naturalWidth;
-let target=0,cur=0,raf=0;
-function draw(f){
-  const a=Math.floor(f),b=Math.min(NO-1,a+1),t=f-a;
-  cx.clearRect(0,0,1000,501);
-  if(ok(oi[a])){cx.globalAlpha=1;cx.drawImage(oi[a],0,0,1000,501)}
-  if(t>.01&&ok(oi[b])){cx.globalAlpha=t;cx.drawImage(oi[b],0,0,1000,501);cx.globalAlpha=1}
-}
-function tick(){cur+=(target-cur)*.16;if(Math.abs(target-cur)<.003)cur=target;draw(cur);raf=cur!==target?requestAnimationFrame(tick):0}
-function onScroll(){
-  const r=scrub.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
-  // آخر 16% من المشهد: اللوحة مرفوعة والقطع قابلة للتفاعل
-  target=Math.min(1,p/.84)*(NO-1);
-  const live=p>.84;
-  play.classList.toggle('on',live); chips.classList.toggle('on',live);
-  bar.style.width=(p*100)+'%';
-  caps.forEach(c=>c.classList.toggle('on',p>=+c.dataset.a&&p<+c.dataset.b));
-  if(!raf)raf=requestAnimationFrame(tick);
-}
-addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
-
-/* القطع */
-$('#pcs').innerHTML=L.map((l,i)=>{const p=POS[l.k];return `<button class="pc" data-i="${i}" style="left:${p.l}%;top:${p.t}%;width:${p.w}%;height:${p.h}%" aria-label="${l.n}"><img src="p/${l.k}.webp" alt=""><span class="sh" style="-webkit-mask-image:url(p/${l.k}.webp);mask-image:url(p/${l.k}.webp)"></span><span class="tag">${l.n}</span><span class="num">${i+1}</span></button>`}).join('');
+/* ---------- مشهد العلبة (المنطق ثلاثي الأبعاد في الوحدة أدناه) ---------- */
+const chips=$('#chips');
 chips.innerHTML=L.map((l,i)=>`<button data-i="${i}"><span>${i+1}</span>${l.n}</button>`).join('');
-document.querySelectorAll('.pc').forEach(b=>{
-  b.addEventListener('pointermove',e=>{if(reduce||e.pointerType!=='mouse')return;const r=b.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.setProperty('--ry',(x*22).toFixed(1)+'deg');b.style.setProperty('--rx',(-y*16).toFixed(1)+'deg')});
-  b.addEventListener('pointerleave',()=>{b.style.setProperty('--rx','0deg');b.style.setProperty('--ry','0deg')});
-  b.addEventListener('click',()=>{b.classList.add('hot');setTimeout(()=>{b.classList.remove('hot');show(+b.dataset.i)},260)});
-});
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
 
 /* ---------- صفحة المعلم ---------- */
@@ -371,16 +318,149 @@ lm.addEventListener('click',e=>{if(e.target===lm)closeL()});
 addEventListener('keydown',e=>{if(!lm.classList.contains('on'))return;if(e.key==='Escape')closeL();if(e.key==='ArrowLeft')show(curL+1);if(e.key==='ArrowRight')show(curL-1)});
 
 /* ---------- تكبير الصورة + ألوان التشطيب ---------- */
-document.querySelector('.fin').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;document.querySelectorAll('.fin button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('#zoom img').forEach(i=>i.classList.toggle('on',i.dataset.f===f))});
-const zoom=$('#zoom');
-const zmove=e=>{const r=zoom.getBoundingClientRect();zoom.style.setProperty('--zx',((e.clientX-r.left)/r.width*100)+'%');zoom.style.setProperty('--zy',((e.clientY-r.top)/r.height*100)+'%')};
-zoom.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){zmove(e);zoom.classList.add('on')}});
-zoom.addEventListener('pointermove',zmove);
-zoom.addEventListener('pointerleave',()=>zoom.classList.remove('on'));
-zoom.addEventListener('click',e=>{zmove(e);zoom.classList.toggle('on')});
+let FIN='gold';
+function setFinish(f){FIN=f;document.querySelectorAll('.fin button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));document.querySelectorAll('#zoom img').forEach(i=>i.classList.toggle('on',i.dataset.f===f));window.KZ&&KZ.onFinish&&KZ.onFinish(f)}
+document.querySelectorAll('.fin').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setFinish(b.dataset.f)}));
 $('#marks').innerHTML=L.map((l,i)=>`<button data-i="${i}">${l.n}</button>`).join('');
 $('#marks').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+window.KZ={L,show,setFinish,get fin(){return FIN},reduce};
 }
 </script>
+<script type="importmap">{"imports":{"three":"./js/three.module.min.js","three/addons/":"./js/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const KZ=window.KZ, $=s=>document.querySelector(s);
+const wrap=$('#stage3'), cv=$('#gl'), load=$('#load'), tip=$('#tip'), tgl=$('#tgl');
+const NODE={baghdeer:'Baghdeer',rijal:'Rijal',farid:'Farid',mashrabiya:'Mashrabiyah',turaif:'Turaif'};
+/* ألوان التشطيب كما في ملفات GLB الأصلية (قيم خطية) */
+const FIN={gold:{c:[1,.59,.235],e:[.62,.3658,.1457]},silver:{c:[.88,.91,.96],e:[.546,.564,.595]},bronze:{c:[.78,.32,.135],e:[.484,.198,.084]}};
+
+function fallback(){
+  load.classList.add('done'); cv.style.display='none'; tgl.hidden=true;
+  const im=document.createElement('img'); im.className='fb'; im.alt=''; im.src='img/render-'+KZ.fin+'.webp'; wrap.appendChild(im);
+  KZ.onFinish=f=>{im.src='img/render-'+f+'.webp'};
+}
+let renderer=null;
+try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){}
+if(!renderer){fallback()} else {
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.1;
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(renderer);
+scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(28,1,.01,10);
+const key=new THREE.DirectionalLight(0xfff1dd,1.7); key.position.set(.35,.8,.55); scene.add(key);
+const rim=new THREE.DirectionalLight(0x8fa8ff,.9); rim.position.set(-.6,.4,-.6); scene.add(rim);
+
+/* ظل ناعم تحت العلبة */
+{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');const gr=g.createRadialGradient(128,128,10,128,128,128);gr.addColorStop(0,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,256,256);
+ const sh=new THREE.Mesh(new THREE.PlaneGeometry(.62,.36),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=-.001;scene.add(sh)}
+
+/* خرائط ملمس مولّدة: حبيبات الجلد، وألياف المخمل */
+function bumpToNormal(h,N,str){const c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');const im=g.createImageData(N,N);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const l=h[y*N+(x+N-1)%N],r=h[y*N+(x+1)%N],u=h[((y+N-1)%N)*N+x],d=h[((y+1)%N)*N+x];
+    const nx=(l-r)*str,ny=(u-d)*str,k=1/Math.hypot(nx,ny,1),o=(y*N+x)*4;im.data[o]=(nx*k*.5+.5)*255;im.data[o+1]=(ny*k*.5+.5)*255;im.data[o+2]=(k*.5+.5)*255;im.data[o+3]=255}
+  g.putImageData(im,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.NoColorSpace;return t}
+function leatherNormal(){const N=512,h=new Float32Array(N*N),cell=32,grid={};
+  for(let i=0;i<900;i++){const p=[Math.random()*N,Math.random()*N],k=((p[0]/cell)|0)+','+((p[1]/cell)|0);(grid[k]=grid[k]||[]).push(p)}
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){let d1=1e9,d2=1e9;const cx=(x/cell)|0,cy=(y/cell)|0;
+    for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const gx=(cx+i+16)%16,gy=(cy+j+16)%16,ox=(cx+i<0?-N:cx+i>15?N:0),oy=(cy+j<0?-N:cy+j>15?N:0);
+      (grid[gx+','+gy]||[]).forEach(p=>{const dx=p[0]+ox-x,dy=p[1]+oy-y,d=dx*dx+dy*dy;if(d<d1){d2=d1;d1=d}else if(d<d2)d2=d})}
+    h[y*N+x]=Math.min(1,(Math.sqrt(d2)-Math.sqrt(d1))/6)}
+  const t=bumpToNormal(h,N,2);t.repeat.set(10,10);return t}
+function velvetNormal(){const N=256,h=new Float32Array(N*N);for(let i=0;i<N*N;i++)h[i]=Math.random();
+  const o=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){let s=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)s+=h[((y+j+N)%N)*N+(x+i+N)%N];o[y*N+x]=s/9}
+  const t=bumpToNormal(o,N,3);t.repeat.set(14,14);return t}
+
+const group=new THREE.Group(); scene.add(group);
+let mixer,act,dur=3,pieces=[],reliefs=[],ready=false,lift=null,dispY=0;
+const loader=new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+loader.load('kunooz.json',g=>{
+  const root=g.scene; group.add(root);
+  const lt=leatherNormal(), vt=velvetNormal();
+  root.traverse(o=>{if(!o.isMesh)return;const m=o.material;
+    if(m.name==='Onyx'){m.metalness=0;m.roughness=.58;m.normalMap=lt;m.normalScale=new THREE.Vector2(.45,.45);m.color.setRGB(.014,.015,.019)}
+    if(m.name==='Midnight velvet'){
+      o.material=new THREE.MeshPhysicalMaterial({name:m.name,color:new THREE.Color().setRGB(.004,.005,.009),roughness:1,metalness:0,
+        sheen:1,sheenColor:new THREE.Color().setRGB(.075,.085,.13),sheenRoughness:.5,normalMap:vt,normalScale:new THREE.Vector2(.35,.35),side:THREE.DoubleSide})}
+    if(m.name==='Relief_edges'&&!reliefs.includes(m))reliefs.push(m);
+  });
+  /* اللوحة الداخلية: محور عند حافتها الأمامية لترتفع وتميل نحو الزائر */
+  const disp=root.getObjectByName('Display');
+  if(disp){const piv=new THREE.Group();piv.position.set(0,disp.position.y,.068);disp.parent.add(piv);piv.attach(disp);lift=piv;dispY=piv.position.y}
+  pieces=KZ.L.map((l,i)=>{const o=root.getObjectByName(NODE[l.k]);
+    o.traverse(m=>{if(m.isMesh&&m.material.name.startsWith('Relief_')&&m.material.name!=='Relief_edges'){m.material=m.material.clone();reliefs.push(m.material)}});
+    const mats=[];o.traverse(m=>{if(m.isMesh)mats.push(m.material)});
+    return {o,i,y0:o.position.y,lift:0,glow:0,mats}});
+  mixer=new THREE.AnimationMixer(root); act=mixer.clipAction(g.animations[0]); act.play(); act.paused=true; dur=g.animations[0].duration;
+  KZ.onFinish=setFin; setFin(KZ.fin);
+  ready=true; load.classList.add('done'); resize();
+},e=>{if(e.total)load.textContent=load.textContent.replace(/\s*\d+%$/,'')+' '+Math.round(e.loaded/e.total*100)+'%'},()=>{renderer.dispose();fallback()});
+
+function setFin(f){const F=FIN[f]||FIN.gold;reliefs.forEach(m=>{if(m.name==='Relief_edges')m.color.setRGB(...F.e);else m.color.setRGB(...F.c)});wake()}
+
+function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();wake()}
+new ResizeObserver(resize).observe(wrap);
+function fitDist(base){const hf=2*Math.atan(Math.tan(THREE.MathUtils.degToRad(cam.fov)/2)*cam.aspect);return Math.max(base,.215/Math.tan(hf/2))}
+
+/* الفتح والإغلاق */
+let open=0, wantOpen=false, idle=true;
+function setOpen(v){wantOpen=v;tgl.textContent=v?tgl.dataset.c:tgl.dataset.o;tgl.setAttribute('aria-pressed',v);if(!v)hover(-1);wake()}
+tgl.addEventListener('click',()=>{idle=false;setOpen(!wantOpen)});
+wrap.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){idle=false;setOpen(true)}});
+
+/* السحب للتدوير */
+let yaw=-.5,pitch=.6,yawV=-.5,pitchV=.6,drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch,moved:0,id:e.pointerId,type:e.pointerType};idle=false});
+addEventListener('pointermove',e=>{
+  if(drag&&e.pointerId===drag.id){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved=Math.max(drag.moved,Math.hypot(dx,dy));
+    if(drag.moved>4){cv.classList.add('drag');if(drag.type==='mouse'||Math.abs(dx)>Math.abs(dy)){yaw=drag.yaw+dx*.007;if(drag.type==='mouse')pitch=Math.max(.15,Math.min(1.2,drag.pitch+dy*.005))}hover(-1);wake()}}
+  else if(e.pointerType==='mouse'&&e.target===cv)pick(e);
+});
+addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;cv.classList.remove('drag');
+  if(d.moved<6){if(!wantOpen){setOpen(true);return}const i=pick(e);if(i>=0&&open>.9){pieces[i].lift=1.6;wake();setTimeout(()=>KZ.show(i),220)}}});
+cv.addEventListener('pointerleave',()=>{if(!drag)hover(-1)});
+
+const ray=new THREE.Raycaster(),v2=new THREE.Vector2();let hot=-1;
+function pick(e){if(!ready||open<.9){hover(-1);return -1}const r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,cam);
+  const hits=ray.intersectObjects(pieces.map(p=>p.o),true);let i=-1;
+  if(hits.length){let o=hits[0].object;while(o&&i<0){i=pieces.findIndex(p=>p.o===o);o=o.parent}}
+  hover(i);return i}
+function hover(i){if(i===hot)return;hot=i;cv.classList.toggle('pt',i>=0);tip.classList.toggle('on',i>=0);if(i>=0)tip.textContent=KZ.L[i].n;wake()}
+
+/* الرسم عند الحاجة فقط */
+let raf=0,visible=true,last=performance.now();
+new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible){last=performance.now();wake()}}).observe(wrap);
+function wake(){if(!raf&&visible)raf=requestAnimationFrame(frame)}
+const tmp=new THREE.Vector3(), look=new THREE.Vector3();
+const sm=t=>t*t*(3-2*t);
+function frame(now){raf=0;const dt=Math.min(.05,(now-last)/1000);last=now;if(!ready)return;let moving=false;
+  const k=1-Math.pow(.002,dt);
+  // الفتح بسرعة ثابتة: القفل والغطاء أولًا ثم ترتفع اللوحة
+  const prev=open; open+=Math.sign((wantOpen?1:0)-open)*dt/1.8; open=Math.max(0,Math.min(1,open)); if(open!==prev)moving=true;
+  act.time=Math.min(1,open/.65)*dur; mixer.update(0);
+  if(lift){const s=sm(Math.max(0,(open-.55)/.45));lift.position.y=dispY+.02*s;lift.rotation.x=.42*s}
+  if(idle&&!wantOpen){yaw+=dt*.25;moving=true}
+  yawV+=(yaw-yawV)*k; pitchV+=(pitch-pitchV)*k; if(Math.abs(yaw-yawV)>1e-4||Math.abs(pitch-pitchV)>1e-4)moving=true;
+  group.rotation.y=yawV;
+  const d=fitDist(.68-.04*open);
+  look.set(0,.035+.035*open,0);
+  cam.position.set(0,look.y+Math.sin(pitchV)*d,Math.cos(pitchV)*d); cam.lookAt(look);
+  pieces.forEach(p=>{const tg=p.i===hot?1:0;if(p.lift>1)p.lift=Math.max(tg,p.lift-dt*3);else p.lift+=(tg-p.lift)*k;
+    p.glow+=(tg-p.glow)*k; if(Math.abs(tg-p.glow)>1e-3||Math.abs(tg-p.lift)>1e-3)moving=true;
+    p.o.position.y=p.y0+p.lift*.007;
+    p.mats.forEach(m=>{if(m.name.startsWith('Relief_')&&m.name!=='Relief_edges')m.emissive.copy(m.color).multiplyScalar(.2*p.glow)})});
+  if(hot>=0){pieces[hot].o.getWorldPosition(tmp);tmp.y+=.055;tmp.project(cam);tip.style.left=((tmp.x*.5+.5)*wrap.clientWidth)+'px';tip.style.top=((-tmp.y*.5+.5)*wrap.clientHeight)+'px'}
+  renderer.render(scene,cam);
+  if(moving||drag)wake();
+}
+wake();
+}
+</script>
+
 </body>
 </html>
