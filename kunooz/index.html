@@ -129,10 +129,20 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .close{padding-block:clamp(50px,7vw,100px)}
 .close h2,.fabs h2,.specs h2{font-size:clamp(28px,3.6vw,42px)}
 .lead{margin:10px 0 0;max-width:44em}
-.zoom{position:relative;margin-top:28px;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 26px rgba(51,85,173,.38);background:#e9eaec}
-.zoom img{width:100%;height:auto;transition:opacity .5s ease;opacity:0}
-.zoom img:not(:first-child){position:absolute;inset:0}
-.zoom img.on{opacity:1}
+.gal{margin-top:26px}
+.gmain{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 26px rgba(51,85,173,.38);background:#e4e2de;touch-action:pan-y}
+.gmain img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s ease}
+.gmain img.out{opacity:0}
+.gmain.dark{background:#0c0c0e}.gmain.dark img{object-fit:contain}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(22,31,49,.55);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center;z-index:2;transition:background .3s}
+.gnav:hover{background:rgba(22,31,49,.85)}
+.gprev{inset-inline-start:12px}.gnext{inset-inline-end:12px}
+.gcount{direction:ltr;position:absolute;bottom:10px;inset-inline-end:12px;z-index:2;background:rgba(22,31,49,.7);color:#fff;font-size:12px;padding:3px 10px;border-radius:999px}
+.gthumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.gthumbs button{flex:0 0 auto;width:96px;aspect-ratio:16/10;padding:0;border-radius:8px;overflow:hidden;border:2px solid transparent;background:#e4e2de;cursor:pointer;opacity:.65;transition:opacity .3s,border-color .3s}
+.gthumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+.gthumbs button[aria-current="true"],.gthumbs button:hover{opacity:1;border-color:var(--gold)}
+@media(max-width:700px){.gnav{width:38px;height:38px;font-size:17px}.gthumbs button{width:76px}}
 .pid{margin-top:6px;color:var(--mute);font-size:15px}.pid bdi{color:var(--gold);font-weight:700}
 .marks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
 .marks button{font:700 14px Almarai,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 8px;min-height:44px;cursor:pointer;transition:border-color .3s,color .3s}
@@ -147,10 +157,15 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     <button data-f="silver" aria-pressed="false"><i style="background:linear-gradient(135deg,#f2f2f2,#8d9399)"></i>فضي</button>
     <button data-f="bronze" aria-pressed="false"><i style="background:linear-gradient(135deg,#c9955a,#6e4a24)"></i>برونزي</button>
   </div>
-  <div class="zoom rv" style="--d:3" id="zoom">
-    <img data-f="gold" class="on" src="img/panel-gold.webp" alt="المجموعة بالتشطيب الذهبي" width="1800" height="792">
-    <img data-f="silver" src="img/panel-silver.webp" alt="المجموعة بالتشطيب الفضي" width="1800" height="792" loading="lazy">
-    <img data-f="bronze" src="img/panel-bronze.webp" alt="المجموعة بالتشطيب البرونزي" width="1800" height="792" loading="lazy"></div>
+  <div class="gal rv" style="--d:3" id="gal">
+    <div class="gmain" id="gmain">
+      <img id="gimg" src="img/gal/front-gold.webp" alt="المجموعة من الأمام" width="1600" height="1000">
+      <button class="gnav gprev" id="gprev" aria-label="الصورة السابقة">&#8249;</button>
+      <button class="gnav gnext" id="gnext" aria-label="الصورة التالية">&#8250;</button>
+      <span class="gcount" id="gcount"></span>
+    </div>
+    <div class="gthumbs" id="gthumbs"></div>
+  </div>
   <div class="marks rv" style="--d:4" id="marks"></div>
 </div></section>
 
@@ -326,7 +341,23 @@ addEventListener('keydown',e=>{if(!lm.classList.contains('on'))return;if(e.key==
 
 /* ---------- تكبير الصورة + ألوان التشطيب ---------- */
 let FIN='gold';
-function setFinish(f){FIN=f;document.querySelectorAll('.fin button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));document.querySelectorAll('#zoom img').forEach(i=>i.classList.toggle('on',i.dataset.f===f));window.KZ&&KZ.onFinish&&KZ.onFinish(f)}
+/* ---------- معرض الصور الحقيقية ---------- */
+const GS=[['front','المجموعة من الأمام'],['closed','العلبة مغلقة بغطاء الأكريلك'],['lid','العلبة مفتوحة'],['angle-1','اللوحة من زاوية جانبية'],['angle-2','اللوحة من زاوية أخرى'],['baghdeer','الباقدير التراثي عن قرب'],['rijal','رجال ألمع عن قرب'],['farid','قصر الفريد عن قرب'],['mashrabiya','المشربية التراثية عن قرب'],['turaif','حي الطريف عن قرب']];
+const gsrc=i=>'img/gal/'+(GS[i][0]==='front'?'front-'+FIN:GS[i][0])+'.webp';
+let gi=0;const gimg=$('#gimg'),gth=$('#gthumbs');
+gth.innerHTML=GS.map((g,i)=>`<button data-i="${i}" aria-label="${g[1]}"><img src="${gsrc(i)}" alt="" loading="lazy" width="96" height="60"></button>`).join('');
+function gshow(i,force){i=(i+GS.length)%GS.length;if(i===gi&&!force)return;gi=i;const src=gsrc(i);
+  gimg.classList.add('out');const pre=new Image();pre.onload=pre.onerror=()=>{setTimeout(()=>{gimg.src=src;gimg.alt=GS[i][1];$('#gmain').classList.toggle('dark',i>=5);gimg.classList.remove('out')},180)};pre.src=src;
+  $('#gcount').textContent=(i+1)+' / '+GS.length;
+  gth.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i));
+  const tb=gth.children[i];tb&&gth.scrollTo({left:tb.offsetLeft-gth.clientWidth/2+tb.clientWidth/2,behavior:'smooth'})}
+gth.addEventListener('click',e=>{const b=e.target.closest('button');if(b)gshow(+b.dataset.i)});
+$('#gprev').addEventListener('click',()=>gshow(gi+(document.dir==='rtl'?1:-1)));
+$('#gnext').addEventListener('click',()=>gshow(gi+(document.dir==='rtl'?-1:1)));
+{let sx=null;const gm=$('#gmain');gm.addEventListener('pointerdown',e=>{sx=e.clientX});gm.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)gshow(gi+((dx<0)===(document.dir==='rtl')?-1:1))})}
+window.galFinish=()=>{gth.children[0].querySelector('img').src=gsrc(0);gshow(0,true)};
+$('#gcount').textContent='1 / '+GS.length;gth.children[0].setAttribute('aria-current','true');
+function setFinish(f){FIN=f;document.querySelectorAll('.fin button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));window.galFinish&&galFinish();window.KZ&&KZ.onFinish&&KZ.onFinish(f)}
 document.querySelectorAll('.fin').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setFinish(b.dataset.f)}));
 $('#marks').innerHTML=L.map((l,i)=>`<button data-i="${i}">${l.n}</button>`).join('');
 $('#marks').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
