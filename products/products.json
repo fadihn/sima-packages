@@ -1,0 +1,62 @@
+{
+  "collections": [
+    {
+      "id": "heritage",
+      "name": { "ar": "هدايا تراثية", "en": "Heritage gifts" },
+      "text": {
+        "ar": "مباخر ومجسمات مستوحاة من العمارة التقليدية والخط العربي ومعالم المملكة.",
+        "en": "Incense burners and models inspired by traditional architecture, Arabic calligraphy and the Kingdom’s landmarks."
+      }
+    }
+  ],
+  "products": [
+    {
+      "id": "dar",
+      "code": "S-19229",
+      "collection": "heritage",
+      "tags": ["new"],
+      "name": { "ar": "مبخرة الدار", "en": "Al Dar Incense Burner" },
+      "text": {
+        "ar": "تستلهم معالم المنطقة الشرقية بنقش الجص الحساوي، وتأتي في صندوق جلد فاخر.",
+        "en": "Inspired by the landmarks of the Eastern Province, in the style of carved Hasawi gypsum work. Comes in a premium leather box."
+      },
+      "finishes": ["gold", "silver"],
+      "image": "img/dar.webp",
+      "size": [581, 602],
+      "url": { "ar": "/incense/dar/", "en": "/incense/dar/#en" },
+      "draft": { "ar": "https://claude.ai/artifact/5L7E42BgZUrqECg6FQqT3J", "en": "https://claude.ai/artifact/5L7E42BgZUrqECg6FQqT3J#en" }
+    },
+    {
+      "id": "thuluth",
+      "code": "S-19311",
+      "collection": "heritage",
+      "tags": ["new"],
+      "name": { "ar": "مبخرة الثلث", "en": "Thuluth Incense Burner" },
+      "text": {
+        "ar": "يلتف حولها نقش بخط الثلث العربي، ويمكن طباعة شعار جهتك بالألوان على علبتها.",
+        "en": "Wrapped in Thuluth Arabic calligraphy. Your organization’s logo can be printed in color on its box."
+      },
+      "finishes": ["silver", "gold"],
+      "image": "img/thuluth.webp",
+      "size": [468, 581],
+      "url": { "ar": "/incense/thuluth/", "en": "/incense/thuluth/#en" },
+      "draft": { "ar": "https://claude.ai/artifact/5Saw3R6snn2NPJiaspSNbR", "en": "https://claude.ai/artifact/5Saw3R6snn2NPJiaspSNbR#en" }
+    },
+    {
+      "id": "kunooz",
+      "code": "S-19300",
+      "collection": "heritage",
+      "tags": [],
+      "name": { "ar": "كنوز السعودية", "en": "Treasures of Saudi Arabia" },
+      "text": {
+        "ar": "خمسة مجسمات لأبرز المعالم والعناصر المعمارية التراثية في المملكة، محفوظة في علبة جلد سوداء بغطاء أكريلك.",
+        "en": "Five sculpted models of the Kingdom’s best-known landmarks and heritage architecture, presented in a black leather case with an acrylic lid."
+      },
+      "finishes": ["gold", "silver", "bronze"],
+      "image": "img/kunooz-case.webp",
+      "size": [1342, 513],
+      "url": { "ar": "/kunooz/", "en": "/kunooz/#en" },
+      "draft": { "ar": "https://claude.ai/artifact/Vr8M72VHmM8J2QkooRUg4w", "en": "https://claude.ai/artifact/Vr8M72VHmM8J2QkooRUg4w#en" }
+    }
+  ]
+}
