@@ -35,11 +35,11 @@
 - التشطيب: ذهبي معتّق أو فضي معتّق
 
 ### الوصف: مبخرة الدار
-بلمسة معتّقة تتشكّل مبخرة الدار من الريزن، وتستلهم معالم المنطقة الشرقية بنقش الجص الحساوي، حيث تزيّنها مباني البادقير ونخيل واحات الأحساء، ونرى بينها سفينة الجالبوت تعانق أمواج الخليج العربي وتروي سيرة البحر والديار، لتحمل إلى المجالس والهدايا شيئًا من ذاكرة المكان وأهله.
+بلمسة معتّقة تتشكّل مبخرة الدار من الريزن، وتستلهم معالم المنطقة الشرقية بنقش الجص الحساوي، حيث تزيّنها مباني الباقدير ونخيل واحات الأحساء، ونرى بينها سفينة الجالبوت تعانق أمواج الخليج العربي وتروي سيرة البحر والديار، لتحمل إلى المجالس والهدايا شيئًا من ذاكرة المكان وأهله.
 
 نسخة VIP هدية مميزة للمناسبات الرسمية والإهداءات الراقية.
 
-English: Shaped in resin with an antique finish, Al Dar is an incense burner inspired by the landmarks of the Eastern Province, in the style of carved Hasawi gypsum work. Badgir wind-tower houses and the palms of Al-Ahsa's oases adorn its surface, and among them we see a jalboot, the Gulf's wooden sailing boat, embracing the waves and telling the story of the sea and the homes along its shore, bringing to majlis and gift alike something of the memory of the place and its people.
+English: Shaped in resin with an antique finish, Al Dar is an incense burner inspired by the landmarks of the Eastern Province, in the style of carved Hasawi gypsum work. Baghdeer wind-tower houses and the palms of Al-Ahsa's oases adorn its surface, and among them we see a jalboot, the Gulf's wooden sailing boat, embracing the waves and telling the story of the sea and the homes along its shore, bringing to majlis and gift alike something of the memory of the place and its people.
 
 The VIP version is ideal for prestigious corporate and official gifting.
 
@@ -83,7 +83,7 @@ The VIP version is ideal for prestigious corporate and official gifting.
 - الصفحة نفسها تعرض النسختين القياسية وVIP.
 
 ### أسئلة متوقعة: مبخرة الدار
-**ماذا تمثل النقوش؟** معالم المنطقة الشرقية بأسلوب الجص الحساوي: مباني البادقير، ونخيل واحات الأحساء، وسفينة الجالبوت، وهي سفينة شراعية خشبية خليجية.
+**ماذا تمثل النقوش؟** معالم المنطقة الشرقية بأسلوب الجص الحساوي: مباني الباقدير، ونخيل واحات الأحساء، وسفينة الجالبوت، وهي سفينة شراعية خشبية خليجية.
 
 **ما الفرق بين القياسية وVIP؟** المبخرة نفسها. صندوق VIP أكبر، ويُفتح من جهتين، وفيه درج وملقط بخور ذهبي، ومساحة طباعة الشعار عليه أكبر.
 

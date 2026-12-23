@@ -31,7 +31,7 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 ## Fixed rules for these pages
 
 - **No prices anywhere on the pages.**
-- **Al Dar text** comes from Fadi's Excel ("مبخرة الدار - Marketing Ver. Revised"). Keep the Excel wording, including «التعليب». The main description is the exception: Fadi gave a new one on Dec 23 (Eastern Province landmarks, Hasawi gypsum work, badgir houses, jalboot). Keep it word for word; the standard and VIP boxes share it.
+- **Al Dar text** comes from Fadi's Excel ("مبخرة الدار - Marketing Ver. Revised"). Keep the Excel wording, including «التعليب». The main description is the exception: Fadi gave a new one on Dec 23 (Eastern Province landmarks, Hasawi gypsum work, baghdeer houses, jalboot). Keep it word for word, except for the corrected spelling «الباقدير» / "Baghdeer"; the standard and VIP boxes share it.
   - Standard: 0.8 kg net, 1.4 kg with box; leather box 14.5 × 14.5 × 13 cm with product information and gift cards 8 × 10 cm (gift card size since changed by Fadi, see Gift card); UV print on the box lid, 11 × 11 cm.
   - VIP: box 22 × 14.5 × 12 cm with accessories (gold tongs); print area 17 × 11 cm; 2.2 kg total.
 - **Codes:** the code under the name follows the selected finish: S-19229D (gold) / S-19229S (silver); VIP S-19228D / S-19228S. There is no codes row in the specs table.
@@ -120,7 +120,7 @@ Tested locally with `wrangler pages dev`: the pages and every redirect work. The
 
 ## Still open
 
-- Spelling: Fadi's Al Dar text says «البادقير» / "Badgir", while Kunooz (page and printed plate) says «الباقدير» / "Baghdeer". Asked Fadi whether to make the Kunooz page text match; the printed plate would stay.
+- Spelling, decided by Fadi: «الباقدير» everywhere. English is "Baghdeer", as on the Kunooz page and plate (coordinator's call).
 
 Review of the three product pages before publishing (Dec 23), sent to Fadi and answered:
 - Decided by Fadi: the Thuluth box text now says the drawings are «على جانبيها» / "Both sides" (done in the draft).
