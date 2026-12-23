@@ -140,8 +140,10 @@ Review of the three product pages before publishing (Dec 23), sent to Fadi and a
 ## لبيبة knowledge file (first draft, Dec 23)
 
 - `labiba/featured-products.md` covers the three products in one Arabic file, with short English descriptions. Respond.io accepts `.md` files (20 MB each). It replaces the earlier Thuluth draft.
+- **This repo is public, so prices never go in it.** The copy here has no prices. The full draft with prices is the main one: `labiba/featured-products.md` in the claude.ai project files. Make text changes in both.
+- Prices came from Fadi's `new items.xlsx` (Dec 23), entered exactly as in the sheet. `[غير مؤكد]` in the full draft marks what Fadi still has to answer: currency, VAT and logo printing, who gets the B2C price and who gets Tier 1, the B2C price of the standard Al Dar (differs by code), whether single Thuluth pieces are sold, whether code Z is bronze, the Kunooz bronze price, and whether the finish-letter codes replace S-19311 and S-19300. While it stands in a price section, لبيبة is told not to quote that product.
 - Fadi has not reviewed it. It is **not in Respond.io**; show Fadi the final text before it goes there.
-- `[ناقص]` marks what no source states: prices by quantity, what the price includes, minimum quantity, lead time, delivery, payment, whether the Al Dar gift card text can be customized, the Thuluth logo print area and gift card, and selling one Kunooz model alone. Do not guess these. The file tells لبيبة to pass such questions to an employee.
+- `[ناقص]` marks what no source states: lead time, delivery, payment, whether the Al Dar gift card text can be customized, the Thuluth logo print area and gift card, and selling one Kunooz model alone. Do not guess these. The file tells لبيبة to pass such questions to an employee.
 - The transfer rules and the details collected before a transfer are Claude's proposal, not Fadi's decision.
 - All links in the file are live (checked Dec 23, after publishing), so only Fadi's review and the missing details hold back the upload. Update the English links if English gets its own address.
 - When a product page changes, change this file too.
