@@ -78,7 +78,7 @@ Tested locally with `wrangler pages dev`: the pages and every redirect work. The
 - Changed from the live page: added "You may also like" (Al Dar, Thuluth), American spelling, title without «سمة», gallery arrows fixed (they were reversed in Arabic), duplicate "Get a price" button removed in English, product code added to the WhatsApp message.
 - The 3D model (`kunooz.json`) is unpacked inside the page because the claude.ai viewer blocks `fetch` of `data:` and `blob:` links. Keep `toGLB` and the `IMG_TEXTURES` plugin in `index.html`.
 - Fadi (Dec 23): wherever Kunooz is shown on other pages, show it in its box. The related cards use `home/page/img/kunooz-case.webp`, on the same light blue background as the home page.
-- The recipient's name was removed from the dedication plate in the gallery photos `closed.webp` and `lid.webp` (draft only; Fadi has not confirmed yet). The untouched photos are in `kunooz/originals/`; copy them back to undo. The live page still shows the name.
+- The dedication plate keeps its name in all Kunooz photos: it is a generic sample name that shows a name goes there (Fadi, Dec 23). Do not remove it.
 - Pressing the box opens and closes it, like the other product pages (Fadi, Dec 23). A tap during the landmarks tour only stops the tour; pressing a model opens its story.
 - Check: `tools/tests/t_kunooz.js` (usage is on its first line).
 
@@ -122,7 +122,7 @@ Tested locally with `wrangler pages dev`: the pages and every redirect work. The
 
 Review of the three product pages before publishing (Dec 23), sent to Fadi and answered:
 - Decided by Fadi: the Thuluth box text now says the drawings are «على جانبيها» / "Both sides" (done in the draft).
-- Decided by Fadi: no dimensions or weight on the Kunooz page for now. Kunooz should appear in Google (`noindex` removed from the draft). «خليه نفسه» about the recipient's name was read as: draft photos stay without it, live page untouched for now.
+- Decided by Fadi: no dimensions or weight on the Kunooz page for now. Kunooz should appear in Google (`noindex` removed from the draft).
 - Decided by Fadi: Kunooz moves to products.sima.sa with the two burners and comes off packages.sima.sa.
 - Done in the drafts (Dec 23): the WhatsApp message carries the chosen finish (Dar also gets the D/S letter in its code), the Dar and Thuluth box hint says that pressing opens the box, and all three pages have a link preview (`share.jpg`, made by `tools/share.js`) and a tab icon. The preview only works from products.sima.sa, not from the drafts. Check: `tools/tests/t_wa.js`.
 - Added Dec 23 to the three drafts: a link at the top back to the products home page, «→ كل المنتجات المميزة». This link and the related cards choose draft or live addresses by `location.hostname==='products.sima.sa'`, so they need no edit at publishing (`/`, `/incense/dar/`, `/incense/thuluth/`, `/kunooz/`). On the Dar and Thuluth drafts the Kunooz card opens the live packages.sima.sa/kunooz, because its draft is private. Checks: `tools/tests/t_links.js`, `tools/tests/t_kunooz_touch.js`.
