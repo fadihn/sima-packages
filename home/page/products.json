@@ -55,8 +55,8 @@
       "finishes": ["gold", "silver", "bronze"],
       "image": "img/kunooz.webp",
       "size": [1400, 327],
-      "url": { "ar": "/kunooz/", "en": "/kunooz/en.html" },
-      "draft": { "ar": "https://packages.sima.sa/kunooz", "en": "https://packages.sima.sa/kunooz/en.html" }
+      "url": { "ar": "/kunooz/", "en": "/kunooz/#en" },
+      "draft": { "ar": "https://claude.ai/artifact/Vr8M72VHmM8J2QkooRUg4w", "en": "https://claude.ai/artifact/Vr8M72VHmM8J2QkooRUg4w#en" }
     }
   ]
 }

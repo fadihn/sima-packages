@@ -101,7 +101,6 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 
 ## Still open
 
-- Kunooz artifact copy. Once its draft exists, put its link in `draft` in `home/page/products.json` (it points to packages.sima.sa/kunooz for now) and update the artifact.
 - Fadi's review of the Kunooz draft.
 - Fadi's review of the products home page and the Heritage gifts collection.
 - Build the "You may also like" cards on the product pages from `products.json`; they are still written by hand.
