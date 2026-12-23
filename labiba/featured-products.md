@@ -35,9 +35,9 @@
 - التشطيب: ذهبي معتّق أو فضي معتّق
 
 ### الوصف: مبخرة الدار
-مبخرة تراثية فاخرة من الريزن بتشطيب معتّق، تتزيّن بنقوش بارزة مستوحاة من العمارة التقليدية ومعالم المملكة. نسخة VIP هدية مميزة للمناسبات الرسمية والإهداءات الراقية.
+بلمسة معتّقة تتشكّل مبخرة الدار من الريزن، وتستلهم معالم المنطقة الشرقية بنقش الجص الحساوي، حيث تزيّنها مباني البادقير ونخيل واحات الأحساء، ونرى بينها سفينة الجالبوت تعانق أمواج الخليج العربي وتروي سيرة البحر والديار، لتحمل إلى المجالس والهدايا شيئًا من ذاكرة المكان وأهله. نسخة VIP هدية مميزة للمناسبات الرسمية والإهداءات الراقية.
 
-English: An elegant heritage-inspired incense burner crafted from resin with an antique gold or silver finish, with raised engravings inspired by Saudi Arabia's traditional architecture and landmarks. The VIP version is ideal for prestigious corporate and official gifting.
+English: Shaped in resin with an antique finish, Al Dar is an incense burner inspired by the landmarks of the Eastern Province, in the style of carved Hasawi gypsum work. Badgir wind-tower houses and the palms of Al-Ahsa’s oases adorn its surface, and among them we see a jalboot, the Gulf’s wooden sailing boat, embracing the waves and telling the story of the sea and the homes along its shore, bringing to majlis and gift alike something of the memory of the place and its people. The VIP version is ideal for prestigious corporate and official gifting.
 
 ### المواصفات والفرق بين القياسية وVIP: مبخرة الدار
 
@@ -129,7 +129,7 @@ English: A resin incense burner in an antique silver or gold finish, wrapped in 
 - English: https://products.sima.sa/incense/thuluth/#en
 
 ### أسئلة متوقعة: مبخرة الثلث
-**ما الفرق بينها وبين مبخرة الدار؟** نقش الثلث بالخط العربي وعلبتها كرتونية بدرج. نقش الدار من العمارة التقليدية ومعالم المملكة وصندوقها من الجلد، ولها نسخة VIP.
+**ما الفرق بينها وبين مبخرة الدار؟** نقش الثلث بالخط العربي وعلبتها كرتونية بدرج. نقش الدار من معالم المنطقة الشرقية بأسلوب الجص الحساوي وصندوقها من الجلد، ولها نسخة VIP.
 
 **هل يأتي معها وعاء للبخور؟** نعم، وعاء معدني.
 
