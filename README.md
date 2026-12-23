@@ -39,7 +39,7 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 - **Box linings:** velvet (مخمل), not suede. The Thuluth box is cardboard with no velvet.
 - **Finish picker:** gold or silver is chosen in one place at the top of the page. The 3D burner inside the box follows that choice.
 - **Bronze:** add it as a third finish once Fadi sends the photos.
-- **Gift card:** Fadi will send a design for the Al Dar gift card. It is meant to go in the lid pocket of the 3D box.
+- **Gift card (Fadi, Dec 23):** white acrylic, 2 mm, with the dedication printed on it. 10 × 10 cm in the standard box, 12 × 12 cm in the VIP box. It takes the place of the lid pocket in both 3D boxes. Fadi sent the designs in the Kunooz thread and asked for an opinion before any work starts; open points: the VIP file is 8 × 10 cm, not 12 × 12; the opening sentence has a grammar slip; background printed or white; sample name on the page.
 - **Page titles:** «مبخرة الدار» / «Al Dar Incense Burner», with no code in the title.
 - **English:** American spelling.
 
