@@ -20,7 +20,7 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 
 1. **products.sima.sa is a showcase for featured products only.** These are SIMA-designed or SIMA-made items, premium gifts and new products. The full catalogue stays in the store (simagifts.com / Odoo).
 2. Structure:
-   - **Home:** "New" and "Our pick" (اخترنا لكم) sections, plus collection cards.
+   - **Home:** "New" and "Our pick" (اخترنا لكم) sections, plus collection cards (changed Dec 23, see "Products home page").
    - **Collection pages:** first collection is "Heritage gifts" (هدايا تراثية), holding the incense burners and Kunooz. Others will come later.
    - **Product pages:** "You may also like" is generated from the same collection.
 3. **Data file:** one list of featured products with name, code, collection, tags, image and url. Home, collection pages and related cards are all built from it, so adding a product means adding one entry. A reusable skill (name starting with `sima-`) comes later.
@@ -49,17 +49,27 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 ## Products home page (draft, Dec 23)
 
 - `home/page/` is the full artifact: `index.html` (page and code), `products.json` (the data file) and `img/`.
-- **Adding a product** means adding one entry to `products.json` plus its image (transparent background, trimmed). `tags`: `new` puts it under «جديدنا», `pick` under «اخترنا لكم» (this replaced «من صنع سمة», since not every product is made by SIMA). `madeBySima: true` adds a small "Designed and made by SIMA" label to that one card. `collection` puts it in that collection. `size` is the image width and height.
+- **Adding a product** means adding one entry to `products.json` plus its image (transparent background, trimmed). `tags`: `new` shows a «جديد» label on its card. `collection` puts it in that collection. `size` is the image width and height.
 - The display at the top takes the first three products in the file. All stand on one floor line at the same height; a product with a wide image goes in the middle and gets a full-row card.
 - **Kunooz is always shown in its case** (Fadi, Dec 23), never as separate models. Transparent image: `home/page/img/kunooz-case.webp`, cut from `kunooz/page/img/gal/closed.webp` with the recipient's name removed from the dedication plate.
 - `url` is the address on products.sima.sa and `draft` is the one used everywhere else, so nothing changes in the page when it goes live.
 - Views use the hash: none, `#en`, `#heritage`, `#heritage-en`.
-- Claude's choices, not yet confirmed by Fadi: the page wording, the section «اخترنا لكم», which products are "New" (both burners), and the "made by SIMA" label on Kunooz only (its page says so), and the live address `/incense/dar/`.
-- Before publishing: remove the `/` and `/en` redirects in `products/_redirects` on `main`, and make the English `url` values match the live English pages (Thuluth is at `/en/incense/thuluth/` today, while the drafts use `#en`).
-- Also before publishing (review, Dec 23): redirect the old English address `/en/incense/thuluth/` to `/incense/thuluth/#en`; make sure the three product pages link back to the home page; check that no claude.ai link is left on the live pages. Kunooz should appear in Google (Fadi, Dec 23).
+- Layout (Dec 23): the display, then one section per collection with its product cards. Fadi: **all three products are designed and made by SIMA**, so the page says it once under the title and there is no «من صنع سمة» or «اخترنا لكم» section. When a second collection is added, each section shows three products and a link to its own page.
+- Not yet confirmed by Fadi: the «جديد» label on the two burners.
+- Fadi (Dec 23): all pages may appear on Google; «ذهبي» stays as the finish name on Al Dar; the store button works.
 - `img/share.jpg` is the WhatsApp/social preview picture and `img/icon.svg` the tab icon. The share picture must be remade when the first three products change.
 - With all pages served at their planned live addresses locally, every link on the home page and the collection opened the right page in both languages.
 - Check: `python3 tools/tests/t_home.py <out dir>`.
+
+## Publishing plan (only after «ارفعها»)
+
+Fadi confirmed on Dec 23 that all three products go on products.sima.sa and Kunooz comes off packages.sima.sa.
+
+1. Check out `main` in a separate folder and run `python3 tools/build_site.py <that folder>` from this branch. It rebuilds `products/`, deletes `kunooz/`, and writes both `_redirects` files. It does not commit or push.
+2. Review the diff, then commit and push to `main`. Both sites build from it: packages.sima.sa from the root, products.sima.sa from `products/`.
+3. Open the live pages, the old Kunooz links (`packages.sima.sa/kunooz` and `/kunooz/en.html`) and the old Thuluth English link.
+
+Tested locally with `wrangler pages dev`: the pages and every redirect work. The packages.sima.sa home page has no link to Kunooz, so nothing else changes there. The old Kunooz link opens the new page only once products.sima.sa has finished building, so check that first.
 
 ## Kunooz page (draft, Dec 23)
 
@@ -67,7 +77,6 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 - Arabic and English are now one page (`#en`), like the other drafts. The live site has two files (`index.html`, `en.html`).
 - Changed from the live page: added "You may also like" (Al Dar, Thuluth), American spelling, title without «سمة», gallery arrows fixed (they were reversed in Arabic), duplicate "Get a price" button removed in English, product code added to the WhatsApp message.
 - The 3D model (`kunooz.json`) is unpacked inside the page because the claude.ai viewer blocks `fetch` of `data:` and `blob:` links. Keep `toGLB` and the `IMG_TEXTURES` plugin in `index.html`.
-- Before publishing: redirect both packages.sima.sa/kunooz and /kunooz/en.html.
 - Fadi (Dec 23): wherever Kunooz is shown on other pages, show it in its box. The related cards use `home/page/img/kunooz-case.webp`, on the same light blue background as the home page.
 - The dedication plate keeps its name in all Kunooz photos: it is a generic sample name that shows a name goes there (Fadi, Dec 23). Do not remove it.
 - Pressing the box opens and closes it, like the other product pages (Fadi, Dec 23). A tap during the landmarks tour only stops the tour; pressing a model opens its story.

@@ -20,7 +20,7 @@ with sync_playwright() as p:
             assert pg.evaluate("[...document.querySelectorAll('.im img')].every(i=>{const a=i.getBoundingClientRect(),b=i.closest('.im').getBoundingClientRect();return a.bottom<=b.bottom+1&&a.right<=b.right+1&&a.left>=b.left-1})"),'image leaves its frame'
             pg.screenshot(path=f'{out}/home_{w}_{v or "ar"}.png',full_page=True)
             if v=='' :
-                pg.click('.cc');pg.wait_for_selector('#col:visible');assert pg.locator('.pc:visible').count()==3
+                pg.evaluate("location.hash='heritage'");pg.wait_for_selector('#col:visible');assert pg.locator('.pc:visible').count()==3
                 pg.click('#lng');pg.wait_for_selector('html[lang=en]');assert pg.url.endswith('#heritage-en')
                 pg.click('#back');pg.wait_for_selector('#home:visible')
             pg.close()
