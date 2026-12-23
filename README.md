@@ -20,7 +20,7 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 
 1. **products.sima.sa is a showcase for featured products only.** These are SIMA-designed or SIMA-made items, premium gifts and new products. The full catalogue stays in the store (simagifts.com / Odoo).
 2. Structure:
-   - **Home:** "New" and "Made by SIMA" picks, plus collection cards.
+   - **Home:** "New" and "Our pick" (اخترنا لكم) sections, plus collection cards.
    - **Collection pages:** first collection is "Heritage gifts" (هدايا تراثية), holding the incense burners and Kunooz. Others will come later.
    - **Product pages:** "You may also like" is generated from the same collection.
 3. **Data file:** one list of featured products with name, code, collection, tags, image and url. Home, collection pages and related cards are all built from it, so adding a product means adding one entry. A reusable skill (name starting with `sima-`) comes later.
@@ -46,11 +46,12 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 ## Products home page (draft, Dec 23)
 
 - `home/page/` is the full artifact: `index.html` (page and code), `products.json` (the data file) and `img/`.
-- **Adding a product** means adding one entry to `products.json` plus its image (transparent background, trimmed). `tags`: `new` puts it under «جديدنا», `sima` under «من صنع سمة». `collection` puts it in that collection. `size` is the image width and height.
-- The picture at the top (the stepped display) names its three products by id in `index.html`.
+- **Adding a product** means adding one entry to `products.json` plus its image (transparent background, trimmed). `tags`: `new` puts it under «جديدنا», `pick` under «اخترنا لكم» (this replaced «من صنع سمة», since not every product is made by SIMA). `madeBySima: true` adds a small "Designed and made by SIMA" label to that one card. `collection` puts it in that collection. `size` is the image width and height.
+- The display at the top takes the first three products in the file. All stand on one floor line at the same height; a product with a wide image goes in the middle and gets a full-row card.
+- **Kunooz is always shown in its case** (Fadi, Dec 23), never as separate models. Transparent image: `home/page/img/kunooz-case.webp`, cut from `kunooz/page/img/gal/closed.webp` with the recipient's name removed from the dedication plate.
 - `url` is the address on products.sima.sa and `draft` is the one used everywhere else, so nothing changes in the page when it goes live.
 - Views use the hash: none, `#en`, `#heritage`, `#heritage-en`.
-- Claude's choices, not yet confirmed by Fadi: the page wording, which products are "New" (both burners) and "Made by SIMA" (Kunooz only, because its page says so), and the live address `/incense/dar/`.
+- Claude's choices, not yet confirmed by Fadi: the page wording, the section «اخترنا لكم», which products are "New" (both burners), and the "made by SIMA" label on Kunooz only (its page says so), and the live address `/incense/dar/`.
 - Before publishing: remove the `/` and `/en` redirects in `products/_redirects` on `main`, and make the English `url` values match the live English pages (Thuluth is at `/en/incense/thuluth/` today, while the drafts use `#en`).
 - Check: `python3 tools/tests/t_home.py <out dir>`.
 

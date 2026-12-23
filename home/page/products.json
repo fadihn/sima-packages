@@ -46,15 +46,16 @@
       "id": "kunooz",
       "code": "S-19300",
       "collection": "heritage",
-      "tags": ["sima"],
+      "tags": ["pick"],
+      "madeBySima": true,
       "name": { "ar": "كنوز السعودية", "en": "Treasures of Saudi Arabia" },
       "text": {
         "ar": "خمسة مجسمات لأبرز المعالم والعناصر المعمارية التراثية في المملكة، محفوظة في علبة جلد سوداء بغطاء أكريلك.",
         "en": "Five sculpted models of the Kingdom’s best-known landmarks and heritage architecture, presented in a black leather case with an acrylic lid."
       },
       "finishes": ["gold", "silver", "bronze"],
-      "image": "img/kunooz.webp",
-      "size": [1400, 327],
+      "image": "img/kunooz-case.webp",
+      "size": [1342, 513],
       "url": { "ar": "/kunooz/", "en": "/kunooz/#en" },
       "draft": { "ar": "https://claude.ai/artifact/Vr8M72VHmM8J2QkooRUg4w", "en": "https://claude.ai/artifact/Vr8M72VHmM8J2QkooRUg4w#en" }
     }
