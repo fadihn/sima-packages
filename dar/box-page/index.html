@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>علبة مبخرة الدار | Al Dar Incense Burner Box</title>
+<meta name="claude:search" content="علبة مبخرة الدار من سمة بعرض ثلاثي الأبعاد. عرض ثلاثي الأبعاد لعلبة هدايا من سمة بلون ثابت: يفتح العميل العلبة ويغلقها ويديرها ويكبّرها، مع اسم العلبة ومقاسها وموادها بالعربية والإنجليزية. 3D gift box viewer for customers, open and close, bilingual.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ed,#111);--ink:light-dark(#151515,#f1ede6);--mute:light-dark(#5c5852,#b9b2a7);--gold:#c4a052;--panel:light-dark(#ffffffd9,#1b1b1bd9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:fixed;inset-inline:0;top:0;padding:18px 22px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;z-index:2;pointer-events:none}
+.brand{font-weight:600;letter-spacing:.02em;color:var(--gold);font-size:15px}
+h1{margin:2px 0 0;font-size:clamp(22px,4vw,34px);line-height:1.1;font-weight:600}
+header p{margin:4px 0 0;color:var(--mute);font-size:14px}
+#lang{pointer-events:auto;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--gold);background:var(--panel);color:var(--ink);font:600 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+#v{position:fixed;inset:0}
+#v canvas{display:block;width:100%;height:100%;touch-action:none}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:var(--mute)}
+.info{position:fixed;top:120px;inset-inline-start:22px;width:min(270px,calc(100% - 44px));background:var(--panel);backdrop-filter:blur(8px);border-radius:14px;padding:14px 16px;z-index:2;box-shadow:0 6px 24px #0002}
+.info dl{margin:0;display:grid;gap:8px}
+.info dt{font-size:13px;color:var(--mute)}
+.info dd{margin:0;font-weight:600}
+.bf{display:flex;gap:8px;margin-top:12px}.bf button{flex:1;white-space:nowrap;min-height:40px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--ink);font:600 14px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}.bf button[aria-pressed=true]{background:var(--gold);color:#151515}
+.embed body{background:#F0EFEF;color:#151515;--ink:#151515;--mute:#5c5852;--panel:#ffffffd9}.embed header{display:none}.embed .info{top:14px;width:auto;padding:10px}.embed .info dl{display:none}.embed .info{display:none}.embed .bar{display:none}.embed .bf button{padding:0 14px}
+@media(max-width:640px){.embed .info{top:auto}}
+.bar{position:fixed;bottom:16px;inset-inline:16px;margin-inline:auto;max-width:520px;background:var(--panel);backdrop-filter:blur(8px);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center;z-index:2;box-shadow:0 6px 24px #0003}
+.bar button{min-height:44px;padding:0 20px;border-radius:10px;border:1px solid var(--gold);background:transparent;color:var(--ink);font:600 16px "IBM Plex Sans Arabic",sans-serif;cursor:pointer}
+.bar button.p{background:var(--gold);color:#151515}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=range]{flex:1 1 140px;accent-color:var(--gold);height:44px}
+@media(max-width:640px){.info{top:auto;bottom:88px;inset-inline:16px;width:auto;padding:10px 14px}.info dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header>
+  <div><div class="brand" data-t="brand"></div><h1 id="title"></h1><p data-t="hint"></p></div>
+  <button id="lang">English</button>
+</header>
+<div id="v"></div>
+<div id="load"></div>
+<aside class="info"><dl id="specs"></dl><div class="bf" role="group"><button data-bf="g"></button><button data-bf="s"></button></div></aside>
+<div class="bar">
+  <button class="p" id="open" data-t="open"></button>
+  <button id="close" data-t="close"></button>
+  <input type="range" id="t" min="0" max="1000" value="0">
+</div>
+<script>
+// ===== BOX CONFIG: the only part to edit per box ==============================
+window.BOX = {
+  name: {ar: 'علبة مبخرة الدار', en: 'Al Dar Incense Burner Box'},
+  size: {ar: '14.5 × 14.5 × 13 سم', en: '14.5 × 14.5 × 13 cm'},
+  ext: 'ROW-1401B9', int: 'ROW-1402C', fin: 'D', clasp: '1404',
+  product: {ar: 'مبخرة الدار', en: 'Al Dar Incense Burner'},
+  burner: 'g'
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.146.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.146.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.146.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.146.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="model.js"></script>
+<script>
+{
+const B = window.BOX;
+const NAMES = {
+  'ROW-1401B9': {ar: 'جلد أسود بنقشة الماس', en: 'Black diamond-grain leather'},
+  'ROW-1401W9': {ar: 'جلد أبيض لؤلؤي', en: 'Pearl white leather'},
+  'ROW-14019-9': {ar: 'جلد نحاسي بنقشة شبكية', en: 'Copper web-pattern leather'},
+  'ROW-1402C': {ar: 'مخمل بيج', en: 'Beige velvet'},
+  'ROW-1402G': {ar: 'مخمل رمادي', en: 'Gray velvet'},
+  'ROW-1402K': {ar: 'مخمل كحلي', en: 'Navy velvet'}
+};
+const FIN = {D: {ar: 'ذهبي', en: 'Gold', c: [.95, .82, .52]}, S: {ar: 'فضي', en: 'Silver', c: [.93, .93, .95]}, G: {ar: 'غن ميتال', en: 'Gunmetal', c: [.44, .44, .47]}};
+const T = {
+  ar: {brand: 'سمة', hint: 'اسحب للتدوير · اقرص للتكبير', open: 'فتح', close: 'إغلاق', load: 'جاري التحميل…', size: 'المقاس', ext: 'الخارج', int: 'البطانة', fin: 'الإكسسوارات', prod: 'بداخلها', other: 'English'},
+  en: {brand: 'SIMA', hint: 'Drag to rotate · pinch to zoom', open: 'Open', close: 'Close', load: 'Loading…', size: 'Size', ext: 'Exterior', int: 'Lining', fin: 'Hardware', prod: 'Inside', other: 'العربية'}
+};
+const Q = new URLSearchParams(location.search), EMBED = Q.get('embed') === '1';
+if (EMBED) document.documentElement.classList.add('embed');
+if (Q.get('fin')) B.burner = Q.get('fin') === 's' ? 's' : 'g';
+const BF = {g: {ar: 'ذهبي معتّق', en: 'Antique gold', c: [.80, .52, .33], r: .48, m: .65, b: [.96, .80, .42]}, s: {ar: 'فضي معتّق', en: 'Antique silver', c: [.78, .79, .81], r: .45, m: .65, b: [.93, .93, .95]}};
+let burnerMat = null;
+let bowlMat = null;
+function paintBurner() { const f = BF[B.burner];
+  if (burnerMat) { burnerMat.color.setRGB(lin(f.c[0]), lin(f.c[1]), lin(f.c[2])); burnerMat.roughness = f.r; burnerMat.metalness = f.m; burnerMat.needsUpdate = true; }
+  if (bowlMat) { bowlMat.color.setRGB(lin(f.b[0]), lin(f.b[1]), lin(f.b[2])); bowlMat.roughness = .16; bowlMat.metalness = 1; bowlMat.envMap = studio; bowlMat.envMapIntensity = 1.3; bowlMat.needsUpdate = true; } }
+let lang = 'ar';
+try { lang = localStorage.getItem('sima-client-lang') || 'ar'; } catch (e) {}
+if (Q.get('lang')) lang = Q.get('lang') === 'en' ? 'en' : 'ar';
+function text() {
+  const t = T[lang];
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = t[e.dataset.t]);
+  document.getElementById('title').textContent = B.name[lang];
+  document.getElementById('lang').textContent = t.other;
+  const L = document.getElementById('load'); if (L) L.textContent = t.load;
+  const rows = [[t.size, B.size[lang]], [t.ext, NAMES[B.ext][lang]], [t.int, NAMES[B.int][lang]], [t.fin, FIN[B.fin][lang]]];
+  if (B.product) rows.push([t.prod, B.product[lang]]);
+  document.querySelectorAll('[data-bf]').forEach(b => { b.textContent = BF[b.dataset.bf][lang]; b.setAttribute('aria-pressed', b.dataset.bf === B.burner); });
+  const dl = document.getElementById('specs'); dl.textContent = '';
+  rows.forEach(([a, b]) => { const d = document.createElement('div'); const dt = document.createElement('dt'); const dd = document.createElement('dd');
+    dt.textContent = a; dd.textContent = b; d.append(dt, dd); dl.append(d); });
+}
+document.getElementById('lang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; try { localStorage.setItem('sima-client-lang', lang); } catch (e) {} text(); if (typeof frame === 'function') frame(); };
+text();
+document.querySelectorAll('[data-bf]').forEach(b => b.onclick = () => { B.burner = b.dataset.bf; paintBurner(); text(); });
+addEventListener('message', e => { const d = e.data || {}; if (d.sima !== 'box') return;
+  if (d.lang && d.lang !== lang) { lang = d.lang; text(); if (typeof frame === 'function') frame(); }
+  if (d.fin && d.fin !== B.burner) { B.burner = d.fin; paintBurner(); text(); }
+  if (d.open) dir = 1; if (d.close) dir = -1; });
+
+const box = document.getElementById('v');
+const r = new THREE.WebGLRenderer({antialias: true, alpha: true});
+r.setPixelRatio(Math.min(devicePixelRatio, 2));
+r.outputEncoding = THREE.sRGBEncoding; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = .8;
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+box.appendChild(r.domElement);
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(r);
+scene.environment = pm.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+const studio = (() => {
+  const sc = new THREE.Scene(); sc.background = new THREE.Color(0x6a6a6e);
+  const strip = (w, h, x, y, z, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color: new THREE.Color(k, k, k), side: THREE.DoubleSide})); m.position.set(x, y, z); m.lookAt(0, 0, 0); sc.add(m); };
+  strip(6, 1.2, 0, 4, 6, 6); strip(1.2, 8, -7, 1, 2, 4); strip(1.2, 8, 7, 1, -2, 3); strip(10, 2, 0, 8, -2, 5); strip(8, .6, 0, -1, 8, 2.5);
+  strip(2.2, 6, 5, -2, 8, 7); strip(1, 5, -3, 2, 8, 4); strip(7, .8, 2, -4, 6, 5);
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshBasicMaterial({color: 0x9a958e})); g.rotation.x = -Math.PI / 2; g.position.y = -3; sc.add(g);
+  return pm.fromScene(sc, 0.02).texture;
+})();
+const cam = new THREE.PerspectiveCamera(35, 1, 5, 20000); let K = 1;
+const ctl = new THREE.OrbitControls(cam, r.domElement);
+ctl.enableDamping = true; ctl.minDistance = 220; ctl.maxDistance = 2500; ctl.maxPolarAngle = Math.PI * .49;
+const sun = new THREE.DirectionalLight(0xffffff, 1.2);
+sun.position.set(-400, 900, 600); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0008; sun.shadow.normalBias = 1.5;
+Object.assign(sun.shadow.camera, {left: -500, right: 500, top: 500, bottom: -500, near: 10, far: 3000}); scene.add(sun);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({opacity: .25}));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+const lin = c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
+const tl = new THREE.TextureLoader();
+let lib = {}, mixer, actions = [], dur = 1, dir = 0, time = 0, card = null, center = new THREE.Vector3(0, 120, 0);
+const mats = {}; const clasps = {};
+const slider = document.getElementById('t');
+function setTime(x) { time = Math.max(0, Math.min(dur, x)); actions.forEach(a => a.time = time); mixer && mixer.update(0); slider.value = Math.round(time / dur * 1000); }
+function skin(m, code) {
+  if (!m || !lib[code]) return;
+  const rep = 100 / lib[code].tile_mm, leather = lib[code].kind === 'leather';
+  const c = tl.load('tex/' + code + '_color.jpg'), h = tl.load('tex/' + code + '_height.jpg');
+  [c, h].forEach(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.anisotropy = 8; }); c.encoding = THREE.sRGBEncoding;
+  m.map = c; m.bumpMap = h; m.bumpScale = leather ? .6 : .6; m.color.setRGB(1, 1, 1); m.roughness = leather ? .72 : 1; m.envMapIntensity = leather ? 1.25 : 1; m.metalness = 0;
+  if ('sheen' in m) m.sheen = 0; m.needsUpdate = true;
+}
+function frame() {
+  const w = box.clientWidth, h = box.clientHeight, narrow = w / h < .9;
+  r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+  const d = narrow ? 1.9 : 1.45, off = (narrow || EMBED) ? 0 : (document.documentElement.dir === "rtl" ? 120 : -120);
+  cam.position.set(center.x + off*K - 600 * d * K, center.y + 430 * d * K, center.z + 1000 * d * K);
+  ctl.target.copy(center).add(new THREE.Vector3(off * K, (narrow ? -150 : 0) * K, 0));
+}
+const bin = Uint8Array.from(atob(window.SIMA_GLB), c => c.charCodeAt(0)).buffer;
+fetch('tex/materials.json').then(x => x.json()).then(j => { lib = j;
+  new THREE.GLTFLoader().parse(bin, '', g => {
+    const L = document.getElementById('load'); if (L) L.remove();
+    g.scene.traverse(o => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true;
+      if (o.material) mats[o.material.name] = o.material;
+      const mm = o.name.match(/^ROW-(140[45])/); if (mm) (clasps[mm[1]] = clasps[mm[1]] || []).push(o);
+      if (/Product_Card/.test(o.name)) { card = o; o.castShadow = o.receiveShadow = false; o.visible = !!B.product;
+        if (B.product) { const t = tl.load(B.product.src); t.encoding = THREE.sRGBEncoding; t.flipY = false;
+          o.material = new THREE.MeshBasicMaterial({map: t, transparent: true, alphaTest: .35, side: THREE.DoubleSide}); } } });
+    skin(mats.Exterior, B.ext); skin(mats.Interior, B.int);
+    Object.keys(mats).filter(k => /^Metal_/.test(k)).forEach(k => { const m = mats[k], c = FIN[B.fin].c;
+      m.color.setRGB(lin(c[0]), lin(c[1]), lin(c[2])); m.metalness = 1; m.roughness = .12; m.envMap = studio; m.envMapIntensity = 1.3; m.needsUpdate = true; });
+    if (mats.Burner_Gold) { burnerMat = mats.Burner_Gold; burnerMat.vertexColors = true; burnerMat.envMap = studio; burnerMat.envMapIntensity = .85; } bowlMat = mats.Burner_Bowl || null; paintBurner(); Object.keys(mats).filter(k => /^Stitch/.test(k)).forEach(k => { const m = mats[k]; m.color.setRGB(lin(.2), lin(.19), lin(.18)); m.roughness = .9; m.metalness = 0; m.envMap = studio; m.envMapIntensity = .35; m.needsUpdate = true; });
+
+    Object.keys(clasps).forEach(k => clasps[k].forEach(o => o.visible = k === B.clasp));
+    scene.add(g.scene);
+    const bb = new THREE.Box3().setFromObject(g.scene); bb.getCenter(center); ground.position.y = bb.min.y; K = EMBED ? .38 : .6;
+    frame();
+    mixer = new THREE.AnimationMixer(g.scene);
+    g.animations.forEach(c => { const a = mixer.clipAction(c); a.play(); a.paused = true; actions.push(a); dur = Math.max(dur, c.duration); });
+    setTime(0);
+  });
+});
+document.getElementById('open').onclick = () => dir = 1;
+document.getElementById('close').onclick = () => dir = -1;
+slider.oninput = () => { dir = 0; setTime(slider.value / 1000 * dur); };
+// click (not drag) on the box toggles open / close
+{ const cv = document.getElementById('v'); let dn = null;
+  cv.addEventListener('pointerdown', e => { dn = [e.clientX, e.clientY]; });
+  cv.addEventListener('pointerup', e => { if (!dn || !mixer) return; const moved = Math.hypot(e.clientX - dn[0], e.clientY - dn[1]); dn = null; if (moved > 5) return;
+    const isOpen = dir > 0 || (dir === 0 && time >= dur / 2); dir = isOpen ? -1 : 1;
+    try { parent.postMessage({sima: 'boxstate', open: dir > 0}, '*'); } catch (err) {} }); }
+new ResizeObserver(frame).observe(box); frame();
+const clock = new THREE.Clock();
+r.setAnimationLoop(() => {
+  const dt = clock.getDelta();
+  if (dir && mixer) { setTime(time + dir * dt); if (time <= 0 || time >= dur) dir = 0; }
+  if (card && card.visible) { const p = new THREE.Vector3(); card.getWorldPosition(p); card.rotation.y = Math.atan2(cam.position.x - p.x, cam.position.z - p.z); }
+  ctl.update(); r.render(scene, cam);
+});
+}
+</script>
+</body>
+</html>

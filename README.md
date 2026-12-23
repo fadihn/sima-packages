@@ -1,0 +1,87 @@
+# SIMA featured products: handoff (Dec 23, 2026)
+
+This `work` branch holds the working files for the SIMA featured-products project. It is **not deployed**: both Cloudflare Pages projects build only from `main` and preview deployments are off.
+
+Talk to Fadi in Jordanian Arabic. Page text is Modern Standard Arabic (فصحى), with an English version. Propose changes before making them. Folder and file names are always in English.
+
+## Where things stand
+
+| Page | Draft (claude.ai artifact, public link) | Live site |
+|---|---|---|
+| Al Dar Incense Burner (مبخرة الدار) S-19229 / VIP S-19228 | https://claude.ai/artifact/5L7E42BgZUrqECg6FQqT3J | not yet |
+| Thuluth Incense Burner (مبخرة الثلث) S-19311 | https://claude.ai/artifact/5Saw3R6snn2NPJiaspSNbR | products.sima.sa/incense/thuluth (old version) |
+| Al Dar box alone (internal, private) | https://claude.ai/artifact/CTgfVC2Cmqt3TuCjBmgdQG | — |
+| Kunooz (كنوز السعودية) S-19300 | not copied yet | packages.sima.sa/kunooz (+ /kunooz/en.html) |
+
+Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1aac-4be6-8e00-1614d918be98`, Dar box `5cce4e8b-436b-4526-ad42-c0a46873836d`. Dar and Thuluth are shared as public, so republishing needs `shared_live: "public"` and the artifact title.
+
+## Agreed plan (Fadi, Dec 23)
+
+1. **products.sima.sa is a showcase for featured products only.** These are SIMA-designed or SIMA-made items, premium gifts and new products. The full catalogue stays in the store (simagifts.com / Odoo).
+2. Structure:
+   - **Home:** "New" and "Made by SIMA" picks, plus collection cards.
+   - **Collection pages:** first collection is "Heritage gifts" (هدايا تراثية), holding the incense burners and Kunooz. Others will come later.
+   - **Product pages:** "You may also like" is generated from the same collection.
+3. **Data file:** one list of featured products with name, code, collection, tags, image and url. Home, collection pages and related cards are all built from it, so adding a product means adding one entry. A reusable skill (name starting with `sima-`) comes later.
+4. **Build process:** build everything as artifacts first, then publish to products.sima.sa in one go, but only after Fadi says «ارفعها».
+5. **Kunooz move:** Kunooz moves to products.sima.sa. Redirect packages.sima.sa/kunooz to the new address so لبيبة's links keep working. packages.sima.sa stays for welcome kits only.
+6. Next steps: copy Kunooz into an artifact draft, then build the products home page and the Heritage gifts collection.
+
+## Fixed rules for these pages
+
+- **No prices anywhere on the pages.**
+- **Al Dar text** comes from Fadi's Excel ("مبخرة الدار - Marketing Ver. Revised"). Keep the Excel wording, including «التعليب».
+  - Standard: 0.8 kg net, 1.4 kg with box; leather box 14.5 × 14.5 × 13 cm with product information and gift cards 8 × 10 cm; UV print on the box lid, 11 × 11 cm.
+  - VIP: box 22 × 14.5 × 12 cm with accessories (gold tongs); print area 17 × 11 cm; 2.2 kg total.
+- **Codes:** the code under the name follows the selected finish: S-19229D (gold) / S-19229S (silver); VIP S-19228D / S-19228S. There is no codes row in the specs table.
+- **Logo:** colour UV print on the box only, never on the burner.
+- **Box linings:** velvet (مخمل), not suede. The Thuluth box is cardboard with no velvet.
+- **Finish picker:** gold or silver is chosen in one place at the top of the page. The 3D burner inside the box follows that choice.
+- **Bronze:** add it as a third finish once Fadi sends the photos.
+- **Gift card:** Fadi will send a design for the Al Dar gift card. It is meant to go in the lid pocket of the 3D box.
+- **Page titles:** «مبخرة الدار» / «Al Dar Incense Burner», with no code in the title.
+- **English:** American spelling.
+
+## Folder map
+
+- `dar/page/` is the full Al Dar artifact.
+  - `index.html` is the page.
+  - `box/` is the standard box 3D page (embedded with `?embed=1`).
+  - `vip/` is the VIP box 3D page; it uses `../box/tex`.
+  - `cut/` holds the 360 frames: gold g01–08, silver s01–06.
+- `dar/box-page/` is the standalone Al Dar box artifact.
+- `dar/3d/` holds the Al Dar burner 3D files.
+  - `dar_lo.stl` is the 160k-face model.
+  - `bake_burner.py` splits the metal bowl into its own part and bakes the antique shading into vertex colours, giving `burner_baked.blend`.
+  - The original 278 MB STL is in Dropbox: `/SIMA/Fadi 3d files/Dar Incense/`.
+- `dar/build_dar.py` is the original page builder. It is outdated; edit `dar/page/index.html` directly instead.
+- `thuluth/page/` is the full Thuluth artifact.
+  - The 3D box uses design v4 (`box/*.jpg`, `front.png`).
+  - `box/burner.js` holds the burner GLB as base64.
+  - `thuluth/burner.glb` is the GLB file used on the live site.
+- `thuluth/build_products.py` is the old builder that produced the live products/ pages.
+- `boxes/` holds the box builders (headless Blender `bpy`, see the `sima-blender-3d-setup` skill).
+  - `build_bx03_dar.py` builds the standard box (BX-03).
+  - `build_bx01_vip.py` builds the VIP cabinet (BX-01 shape, with tongs).
+  - `sima_lib.py`, `tex/` (ROW-1401B9 leather, ROW-1402C lining) and `models/*.glb` are also here.
+  - Run: `SIMA_TEX=<tex dir> python3 -c "import sys;sys.argv=['x','--','<out>','ROW-1401B9','ROW-1402C','BX-03_Dar','D','1404'];exec(open('build_bx03_dar.py').read())"`.
+  - Then base64 the GLB into `model.js` as `window.SIMA_GLB="..."`.
+  - The Box Library in Dropbox (`/SIMA/Fadi 3d files/3d claude files/Box Library/`) has copies of the scripts and models.
+- `tools/related.py` builds the "You may also like" card section. `tools/tests/` holds the Playwright checks; they serve three@0.146.0 from a local node_modules.
+
+## Box details
+
+- Padded rounded leather edges (bevel 5 mm), with a seam groove between lid and body.
+- No stitching and no visible hinges.
+- A leather spine on the back hinge, and on the VIP front-drop hinge.
+- Clicking the 3D box (without dragging) opens or closes it. The iframe tells the parent page with `{sima:'boxstate', open}`.
+- Box section on the Al Dar page: a "Standard box / VIP box" toggle that swaps the iframe.
+- In VIP mode the page shows a VIP badge, and these change: the code, the description, specs rows 4–6, the box text and the WhatsApp message.
+
+## Still open
+
+- Kunooz artifact copy, the products home page, the Heritage gifts collection and the products.json data file.
+- "You may also like" cards for Kunooz on the Dar and Thuluth pages, and the reverse links from Kunooz once everything is live.
+- The Thuluth box section text still says the drawings are «على ثلاث جهات». A replacement was proposed to Fadi; it is waiting for his approval.
+- The text printed on the Thuluth box itself (from the v4 PDF) is the old long description. That is Fadi's design file, so any change happens there.
+- Bronze finish, the Al Dar gift card, and لبيبة knowledge files for these products (a Thuluth file was drafted earlier and has not been uploaded).
