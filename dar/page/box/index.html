@@ -58,7 +58,8 @@ window.BOX = {
   size: {ar: '14.5 × 14.5 × 13 سم', en: '14.5 × 14.5 × 13 cm'},
   ext: 'ROW-1401B9', int: 'ROW-1402C', fin: 'D', clasp: '1404',
   product: {ar: 'مبخرة الدار', en: 'Al Dar Incense Burner'},
-  burner: 'g'
+  burner: 'g',
+  gift: {mm: 100, src: 'tex/card.webp'}   // gift card inside the lid: white acrylic, 2 mm
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.146.0/build/three.min.js"></script>
@@ -146,8 +147,9 @@ const lin = c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
 const tl = new THREE.TextureLoader();
 let lib = {}, mixer, actions = [], dur = 1, dir = 0, time = 0, card = null, center = new THREE.Vector3(0, 120, 0);
 const mats = {}; const clasps = {};
+let burnerObj = null, burnerY = 0; const RISE = .45; // share of the modelled lift, so the burner does not hide the gift card
 const slider = document.getElementById('t');
-function setTime(x) { time = Math.max(0, Math.min(dur, x)); actions.forEach(a => a.time = time); mixer && mixer.update(0); slider.value = Math.round(time / dur * 1000); }
+function setTime(x) { time = Math.max(0, Math.min(dur, x)); actions.forEach(a => a.time = time); mixer && mixer.update(0); if (burnerObj) burnerObj.position.y = burnerY + (burnerObj.position.y - burnerY) * RISE; slider.value = Math.round(time / dur * 1000); }
 function skin(m, code) {
   if (!m || !lib[code]) return;
   const rep = 100 / lib[code].tile_mm, leather = lib[code].kind === 'leather';
@@ -155,6 +157,19 @@ function skin(m, code) {
   [c, h].forEach(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.anisotropy = 8; }); c.encoding = THREE.sRGBEncoding;
   m.map = c; m.bumpMap = h; m.bumpScale = leather ? .6 : .6; m.color.setRGB(1, 1, 1); m.roughness = leather ? .72 : 1; m.envMapIntensity = leather ? 1.25 : 1; m.metalness = 0;
   if ('sheen' in m) m.sheen = 0; m.needsUpdate = true;
+}
+// Gift card on the inside of the lid, in place of the corner pocket. Its top points to the front edge, so it reads upright when the lid is open.
+function giftCard(root) {
+  const pocket = root.getObjectByName('Lid_Corner_Pocket');
+  if (!pocket || !B.gift) return;
+  root.updateMatrixWorld(true);
+  const b = new THREE.Box3().setFromObject(pocket), mid = new THREE.Box3().setFromObject(root.getObjectByName('Lid')).getCenter(new THREE.Vector3());
+  const map = tl.load(B.gift.src); map.encoding = THREE.sRGBEncoding; map.anisotropy = r.capabilities.getMaxAnisotropy();
+  const edge = new THREE.MeshStandardMaterial({color: 0xffffff, roughness: .18}), face = new THREE.MeshBasicMaterial({map, toneMapped: false});
+  const c = new THREE.Mesh(new THREE.BoxGeometry(B.gift.mm, B.gift.mm, 2), [edge, edge, edge, edge, face, edge]);
+  c.name = 'Gift_Card'; c.castShadow = c.receiveShadow = true;
+  c.rotation.x = Math.PI / 2; c.position.set(mid.x + (B.gift.x || 0), b.max.y - 1.2, mid.z);
+  root.add(c); c.updateMatrixWorld(true); pocket.parent.attach(c); pocket.visible = false;
 }
 function frame() {
   const w = box.clientWidth, h = box.clientHeight, narrow = w / h < .9;
@@ -180,10 +195,12 @@ fetch('tex/materials.json').then(x => x.json()).then(j => { lib = j;
 
     Object.keys(clasps).forEach(k => clasps[k].forEach(o => o.visible = k === B.clasp));
     scene.add(g.scene);
+    giftCard(g.scene);
     const bb = new THREE.Box3().setFromObject(g.scene); bb.getCenter(center); ground.position.y = bb.min.y; K = EMBED ? .38 : .6;
     frame();
     mixer = new THREE.AnimationMixer(g.scene);
     g.animations.forEach(c => { const a = mixer.clipAction(c); a.play(); a.paused = true; actions.push(a); dur = Math.max(dur, c.duration); });
+    burnerObj = g.scene.getObjectByName('Burner') || null; actions.forEach(a => a.time = 0); mixer.update(0); if (burnerObj) burnerY = burnerObj.position.y;
     setTime(0);
   });
 });

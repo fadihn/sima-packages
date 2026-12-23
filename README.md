@@ -32,14 +32,17 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 
 - **No prices anywhere on the pages.**
 - **Al Dar text** comes from Fadi's Excel ("مبخرة الدار - Marketing Ver. Revised"). Keep the Excel wording, including «التعليب».
-  - Standard: 0.8 kg net, 1.4 kg with box; leather box 14.5 × 14.5 × 13 cm with product information and gift cards 8 × 10 cm; UV print on the box lid, 11 × 11 cm.
+  - Standard: 0.8 kg net, 1.4 kg with box; leather box 14.5 × 14.5 × 13 cm with product information and gift cards 8 × 10 cm (gift card size since changed by Fadi, see Gift card); UV print on the box lid, 11 × 11 cm.
   - VIP: box 22 × 14.5 × 12 cm with accessories (gold tongs); print area 17 × 11 cm; 2.2 kg total.
 - **Codes:** the code under the name follows the selected finish: S-19229D (gold) / S-19229S (silver); VIP S-19228D / S-19228S. There is no codes row in the specs table.
 - **Logo:** colour UV print on the box only, never on the burner.
 - **Box linings:** velvet (مخمل), not suede. The Thuluth box is cardboard with no velvet.
 - **Finish picker:** gold or silver is chosen in one place at the top of the page. The 3D burner inside the box follows that choice.
 - **Bronze:** add it as a third finish once Fadi sends the photos.
-- **Gift card (Fadi, Dec 23):** white acrylic, 2 mm, with the dedication printed on it. 10 × 10 cm in the standard box, 12 × 12 cm in the VIP box. It takes the place of the lid pocket in both 3D boxes. Fadi sent the designs in the Kunooz thread and asked for an opinion before any work starts; open points: the VIP file is 8 × 10 cm, not 12 × 12; the opening sentence has a grammar slip; background printed or white; sample name on the page.
+- **Gift card (Fadi, Dec 23):** white acrylic, 2 mm, printed with the design as Fadi sent it (beige background). 10 × 10 cm in the standard box, 12 × 12 cm in the VIP box, same design scaled. It replaces the lid pocket in both 3D boxes. The product information card is not shown in 3D; it is added at manufacturing.
+  - Image: `dar/page/box/tex/card.webp` (used by both boxes). Added in the page code by `giftCard()` and the `gift` line in `window.BOX`; the GLB and the Blender builders still have the old pocket, which the page hides.
+  - The opening sentence was corrected on the image to «تعبيرًا عن تقديرنا وامتناننا». The name and company are placeholders («الاسم الكريم», «اسم شركتكم»). The print file is Fadi's and still needs the same correction.
+  - The burner rises less than modelled (`RISE`), and the VIP card sits to the right, so the card stays visible. Check: `tools/tests/t_card.js`.
 - **Page titles:** «مبخرة الدار» / «Al Dar Incense Burner», with no code in the title.
 - **English:** American spelling.
 
@@ -110,4 +113,4 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 - "You may also like" links: the Dar and Thuluth pages now have a Kunooz card. It opens the live packages.sima.sa/kunooz, because those two drafts are public and the Kunooz draft is private. At publishing, point every card on the three pages to products.sima.sa (`relK` and `relA` on the burner pages, `REL` on Kunooz). Check: `tools/tests/t_relk.js`.
 - The Thuluth box section text still says the drawings are «على ثلاث جهات». A replacement was proposed to Fadi; it is waiting for his approval.
 - The text printed on the Thuluth box itself (from the v4 PDF) is the old long description. That is Fadi's design file, so any change happens there.
-- Bronze finish, the Al Dar gift card, and لبيبة knowledge files for these products (a Thuluth file was drafted earlier and has not been uploaded).
+- Bronze finish, and لبيبة knowledge files for these products (a Thuluth file was drafted earlier and has not been uploaded).
