@@ -51,7 +51,7 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 - `home/page/` is the full artifact: `index.html` (page and code), `products.json` (the data file) and `img/`.
 - **Adding a product** means adding one entry to `products.json` plus its image (transparent background, trimmed). `tags`: `new` shows a «جديد» label on its card. `collection` puts it in that collection. `size` is the image width and height.
 - The display at the top takes the first three products in the file. All stand on one floor line at the same height; a product with a wide image goes in the middle and gets a full-row card.
-- **Kunooz is always shown in its case** (Fadi, Dec 23), never as separate models. Transparent image: `home/page/img/kunooz-case.webp`, cut from `kunooz/page/img/gal/closed.webp` with the recipient's name removed from the dedication plate.
+- **Kunooz is always shown in its case** (Fadi, Dec 23), never as separate models. Transparent image: `home/page/img/kunooz-case.webp`, cut from `kunooz/page/img/gal/closed.webp`. The name on the dedication plate is a generic sample and stays (Fadi, Dec 23).
 - `url` is the address on products.sima.sa and `draft` is the one used everywhere else, so nothing changes in the page when it goes live.
 - Views use the hash: none, `#en`, `#heritage`, `#heritage-en`.
 - Layout (Dec 23): the display, then one section per collection with its product cards. Fadi: **all three products are designed and made by SIMA**, so the page says it once under the title and there is no «من صنع سمة» or «اخترنا لكم» section. When a second collection is added, each section shows three products and a link to its own page.
