@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منتجات سمة المميزة</title>
-<meta name="claude:search" content="الصفحة الرئيسية لمنتجات سمة المميزة بالعربية والإنجليزية: المنتجات الجديدة، ومنتج مختار، ومجموعة الهدايا التراثية. SIMA featured products home page and Heritage gifts collection, with cards linking to each product. Dark blue design with gold titles.">
-<meta name="description" content="هدايا فاخرة ومنتجات جديدة مختارة من سمة: مبخرة الدار، مبخرة الثلث، وكنوز السعودية.">
+<meta name="claude:search" content="الصفحة الرئيسية لمنتجات سمة المميزة بالعربية والإنجليزية: المنتجات المميزة معروضة حسب المجموعات، وأولها الهدايا التراثية. SIMA featured products home page and Heritage gifts collection, with cards linking to each product. Dark blue design with gold titles.">
+<meta name="description" content="هدايا فاخرة من تصميم سمة وتصنيعها: مبخرة الدار، مبخرة الثلث، وكنوز السعودية.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="منتجات سمة المميزة">
-<meta property="og:description" content="هدايا فاخرة ومنتجات جديدة مختارة من سمة: مبخرة الدار، مبخرة الثلث، وكنوز السعودية.">
+<meta property="og:description" content="هدايا فاخرة من تصميم سمة وتصنيعها: مبخرة الدار، مبخرة الثلث، وكنوز السعودية.">
 <meta property="og:url" content="https://products.sima.sa/">
 <meta property="og:image" content="https://products.sima.sa/img/share.jpg">
 <link rel="canonical" href="https://products.sima.sa/">
@@ -61,8 +61,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .row a>b{margin-inline:-14px}
 
 .cards{display:flex;flex-wrap:wrap;gap:20px;margin-top:20px}
-.pc,.cc{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 0 22px rgba(51,85,173,.32);transition:transform .2s,border-color .2s}
-.pc:hover,.cc:hover{transform:translateY(-3px);border-color:var(--gold)}
+.pc{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 0 22px rgba(51,85,173,.32);transition:transform .2s,border-color .2s}
+.pc:hover{transform:translateY(-3px);border-color:var(--gold)}
 .im{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;height:clamp(230px,26vw,320px);padding:28px;background:linear-gradient(180deg,transparent 0 62%,rgba(17,29,66,.38) 100%),var(--glow)}
 .im img{max-height:100%;max-width:100%;width:auto;object-fit:contain;filter:drop-shadow(0 12px 10px rgba(0,0,0,.5))}
 .tx{padding:18px 22px 22px;display:flex;flex-direction:column;flex:1}
@@ -73,14 +73,13 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .fin i{width:15px;height:15px;border-radius:50%;border:1px solid #fff3}
 .gold{background:linear-gradient(135deg,#e2b57a,#7a4a22)}.silver{background:linear-gradient(135deg,#f4f4f4,#8f8f8f)}.bronze{background:linear-gradient(135deg,#a8703f,#4a2a14)}
 .go{display:block;margin-top:14px;color:var(--lab);font-weight:700;font-size:15px}
-.badge{align-self:flex-start;margin-bottom:10px;padding:3px 12px;border-radius:999px;background:var(--gold);color:#161f31;font-size:14px;font-weight:700}
+.im{position:relative}
+.badge{position:absolute;top:14px;inset-inline-start:14px;padding:3px 12px;border-radius:999px;background:var(--gold);color:#161f31;font-size:14px;font-weight:700}
 /* Wide products take a full row, picture beside text */
 .cards .pc{flex:1 1 300px}
 .cards .wide{flex-basis:100%}
-.cc{margin-top:20px}
-.cc .im{display:block;height:auto;padding:44px 34px 38px}
-.cc .row{gap:6%}
-@media(min-width:861px){.wide,.cc{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.wide .im{height:100%;min-height:340px;padding:36px}.cc .im{display:grid;place-items:center}.cc .row{width:100%}.wide .tx,.cc .tx{align-self:center;padding:30px}}
+.all{margin-top:22px}
+@media(min-width:861px){.wide{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.wide .im{height:100%;min-height:340px;padding:36px}.wide .tx{align-self:center;padding:30px}}
 @media(max-width:860px){.wide .im{height:auto;padding:36px 20px}}
 
 .store{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:clamp(26px,4vw,44px)}
@@ -103,14 +102,12 @@ footer a{display:inline-block;padding:8px;text-decoration:none;color:var(--gold)
 <main id="home">
 <section class="hero"><div class="wrap">
 <div class="top">
-<div><h1 data-k="title">منتجات سمة المميزة</h1><p data-k="sub">هدايا فاخرة ومنتجات جديدة مختارة من سمة.</p></div>
+<div><h1 data-k="title">منتجات سمة المميزة</h1><p data-k="sub">هدايا فاخرة من تصميم سمة وتصنيعها.</p></div>
 <div class="acts"><a class="btn solid" data-wa data-k="ask">تواصل معنا عبر واتساب</a></div>
 </div>
 <div class="shelf" id="shelf"></div>
 </div></section>
-<section class="sec"><div class="wrap"><h2 data-k="new">جديدنا</h2><div class="cards" id="new"></div></div></section>
-<section class="sec"><div class="wrap"><h2 data-k="pick">اخترنا لكم</h2><div class="cards" id="pick"></div></div></section>
-<section class="sec"><div class="wrap"><h2 data-k="cols">المجموعات</h2><div id="cols"></div></div></section>
+<div id="cols"></div>
 </main>
 
 <main id="col" hidden>
@@ -130,8 +127,8 @@ footer a{display:inline-block;padding:8px;text-decoration:none;color:var(--gold)
 <script>
 {
 const T={
-ar:{title:'منتجات سمة المميزة',sub:'هدايا فاخرة ومنتجات جديدة مختارة من سمة.',ask:'تواصل معنا عبر واتساب',new:'جديدنا',pick:'اخترنا لكم',made:'من تصميم سمة وتصنيعها',cols:'المجموعات',back:'→ كل المنتجات المميزة',go:'شاهد المنتج ←',goCol:'تصفّح المجموعة ←',store:'بقية منتجاتنا في المتجر',storeT:'تجد الكتالوج الكامل لمنتجات سمة في متجرنا الإلكتروني.',storeC:'زيارة المتجر',foot:'شركة سمة الإبداع الدولية - الخبر - المملكة العربية السعودية',lng:'English',wa:'مرحبًا، أرغب في الاستفسار عن منتجات سمة المميزة',gold:'ذهبي',silver:'فضي',bronze:'برونزي'},
-en:{title:'SIMA featured products',sub:'Premium gifts and new products, selected by SIMA.',ask:'Contact us on WhatsApp',new:'New',pick:'Our pick',made:'Designed and made by SIMA',cols:'Collections',back:'← All featured products',go:'View product →',goCol:'Browse the collection →',store:'More in our store',storeT:'The full SIMA catalog is in our online store.',storeC:'Visit the store',foot:'SIMA Creative Global Co. – Al Khobar, Saudi Arabia',lng:'العربية',wa:'Hello, I’d like to ask about SIMA’s featured products',gold:'Gold',silver:'Silver',bronze:'Bronze'}
+ar:{title:'منتجات سمة المميزة',sub:'هدايا فاخرة من تصميم سمة وتصنيعها.',ask:'تواصل معنا عبر واتساب',new:'جديد',back:'→ كل المنتجات المميزة',go:'شاهد المنتج ←',goCol:'تصفّح المجموعة ←',store:'بقية منتجاتنا في المتجر',storeT:'تجد الكتالوج الكامل لمنتجات سمة في متجرنا الإلكتروني.',storeC:'زيارة المتجر',foot:'شركة سمة الإبداع الدولية - الخبر - المملكة العربية السعودية',lng:'English',wa:'مرحبًا، أرغب في الاستفسار عن منتجات سمة المميزة',gold:'ذهبي',silver:'فضي',bronze:'برونزي'},
+en:{title:'SIMA featured products',sub:'Premium gifts, designed and made by SIMA.',ask:'Contact us on WhatsApp',new:'New',back:'← All featured products',go:'View product →',goCol:'Browse the collection →',store:'More in our store',storeT:'The full SIMA catalog is in our online store.',storeC:'Visit the store',foot:'SIMA Creative Global Co. – Al Khobar, Saudi Arabia',lng:'العربية',wa:'Hello, I’d like to ask about SIMA’s featured products',gold:'Gold',silver:'Silver',bronze:'Bronze'}
 };
 const $=id=>document.getElementById(id);
 // On products.sima.sa the cards use "url"; anywhere else they use "draft".
@@ -146,8 +143,7 @@ function render(){
   const link=p=>LIVE?`href="${p.url[lang]}"`:`href="${p.draft[lang]}" target="_blank" rel="noopener"`;
   const img=(p,alt='')=>`<img src="${p.image}" alt="${alt}" width="${p.size[0]}" height="${p.size[1]}">`;
   const wide=p=>p.size[0]>p.size[1]*2;
-  const card=p=>`<a class="pc${wide(p)?' wide':''}" ${link(p)}><div class="im">${img(p)}</div><div class="tx">${p.madeBySima?`<span class="badge">${t.made}</span>`:''}<h3>${p.name[lang]}</h3><span class="code"><bdi dir="ltr">${p.code}</bdi></span><p>${p.text[lang]}</p><div class="fin">${p.finishes.map(f=>`<span><i class="${f}"></i>${t[f]}</span>`).join('')}</div><span class="go">${t.go}</span></div></a>`;
-  const fill=(el,list)=>{el.innerHTML=list.map(card).join('');el.closest('.sec')?.toggleAttribute('hidden',!list.length)};
+  const card=p=>`<a class="pc${wide(p)?' wide':''}" ${link(p)}><div class="im">${p.tags.includes('new')?`<span class="badge">${t.new}</span>`:''}${img(p)}</div><div class="tx"><h3>${p.name[lang]}</h3><span class="code"><bdi dir="ltr">${p.code}</bdi></span><p>${p.text[lang]}</p><div class="fin">${p.finishes.map(f=>`<span><i class="${f}"></i>${t[f]}</span>`).join('')}</div><span class="go">${t.go}</span></div></a>`;
 
   document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';
   document.querySelectorAll('[data-k]').forEach(e=>e.textContent=t[e.dataset.k]);
@@ -158,21 +154,23 @@ function render(){
 
   if(col){
     $('colN').textContent=col.name[lang];$('colT').textContent=col.text[lang];
-    fill($('colP'),D.products.filter(p=>p.collection===col.id));
+    $('colP').innerHTML=D.products.filter(p=>p.collection===col.id).map(card).join('');
     return;
   }
   // Wide product in the middle, the others around it
-  const row=(list,tag,name)=>{const w=list.filter(wide),n=list.filter(p=>!wide(p)),h=Math.ceil(n.length/2);
-    return `<div class="row">${[...n.slice(0,h),...w,...n.slice(h)].map(p=>`<${tag} ${tag==='a'?link(p):''} class="${wide(p)?'w':''}" style="--r:${(p.size[0]/p.size[1]).toFixed(3)}"><span class="p">${img(p)}</span>${name?`<b>${p.name[lang]}</b>`:''}</${tag}>`).join('')}</div>`};
-  $('shelf').innerHTML=row(D.products.slice(0,3),'a',true);
-  for(const tag of['new','pick'])fill($(tag),D.products.filter(p=>p.tags.includes(tag)));
-  $('cols').innerHTML=D.collections.map(c=>`<a class="cc" href="${to(c.id,lang)}"><div class="im">${row(D.products.filter(p=>p.collection===c.id).slice(0,3),'span')}</div><div class="tx"><h3>${c.name[lang]}</h3><p>${c.text[lang]}</p><span class="go">${t.goCol}</span></div></a>`).join('');
+  const row=list=>{const w=list.filter(wide),n=list.filter(p=>!wide(p)),h=Math.ceil(n.length/2);
+    return `<div class="row">${[...n.slice(0,h),...w,...n.slice(h)].map(p=>`<a ${link(p)} class="${wide(p)?'w':''}" style="--r:${(p.size[0]/p.size[1]).toFixed(3)}"><span class="p">${img(p)}</span><b>${p.name[lang]}</b></a>`).join('')}</div>`};
+  $('shelf').innerHTML=row(D.products.slice(0,3));
+  // One section per collection: all its products while it is the only one, then the first three and a link to the rest
+  const many=D.collections.length>1;
+  $('cols').innerHTML=D.collections.map(c=>{const l=D.products.filter(p=>p.collection===c.id);
+    return `<section class="sec"><div class="wrap"><h2>${c.name[lang]}</h2><p class="lead">${c.text[lang]}</p><div class="cards">${(many?l.slice(0,3):l).map(card).join('')}</div>${many?`<a class="btn line all" href="${to(c.id,lang)}">${t.goCol}</a>`:''}</div></section>`}).join('');
 }
 let view=null;
 addEventListener('hashchange',()=>{const v=location.hash.replace(/^#|-?en$/g,'');render();if(v!==view)scrollTo(0,0);view=v});
 view=location.hash.replace(/^#|-?en$/g,'');
 render();
-fetch('products.json').then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{$('shelf').hidden=true;$('cols').closest('.sec').hidden=true});
+fetch('products.json').then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{$('shelf').hidden=true;$('cols').hidden=true});
 }
 </script>
 </body>
