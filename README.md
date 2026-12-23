@@ -143,5 +143,5 @@ Review of the three product pages before publishing (Dec 23), sent to Fadi and a
 - Fadi has not reviewed it. It is **not in Respond.io**; show Fadi the final text before it goes there.
 - `[ناقص]` marks what no source states: prices by quantity, what the price includes, minimum quantity, lead time, delivery, payment, whether the Al Dar gift card text can be customized, the Thuluth logo print area and gift card, and selling one Kunooz model alone. Do not guess these. The file tells لبيبة to pass such questions to an employee.
 - The transfer rules and the details collected before a transfer are Claude's proposal, not Fadi's decision.
-- The links are the planned products.sima.sa addresses. All of them are live since Dec 23. Update the English links if English gets its own address.
+- All links in the file are live (checked Dec 23, after publishing), so only Fadi's review and the missing details hold back the upload. Update the English links if English gets its own address.
 - When a product page changes, change this file too.
