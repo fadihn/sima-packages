@@ -56,7 +56,7 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 - Views use the hash: none, `#en`, `#heritage`, `#heritage-en`.
 - Claude's choices, not yet confirmed by Fadi: the page wording, the section «اخترنا لكم», which products are "New" (both burners), and the "made by SIMA" label on Kunooz only (its page says so), and the live address `/incense/dar/`.
 - Before publishing: remove the `/` and `/en` redirects in `products/_redirects` on `main`, and make the English `url` values match the live English pages (Thuluth is at `/en/incense/thuluth/` today, while the drafts use `#en`).
-- Also before publishing (review, Dec 23): redirect the old English address `/en/incense/thuluth/` to `/incense/thuluth/#en`; make sure the three product pages link back to the home page; check that no claude.ai link is left on the live pages. Kunooz has `noindex` (draft and live) while the home, Dar and Thuluth pages do not: Fadi decides.
+- Also before publishing (review, Dec 23): redirect the old English address `/en/incense/thuluth/` to `/incense/thuluth/#en`; make sure the three product pages link back to the home page; check that no claude.ai link is left on the live pages. Kunooz should appear in Google (Fadi, Dec 23).
 - `img/share.jpg` is the WhatsApp/social preview picture and `img/icon.svg` the tab icon. The share picture must be remade when the first three products change.
 - With all pages served at their planned live addresses locally, every link on the home page and the collection opened the right page in both languages.
 - Check: `python3 tools/tests/t_home.py <out dir>`.
@@ -67,7 +67,7 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 - Arabic and English are now one page (`#en`), like the other drafts. The live site has two files (`index.html`, `en.html`).
 - Changed from the live page: added "You may also like" (Al Dar, Thuluth), American spelling, title without «سمة», gallery arrows fixed (they were reversed in Arabic), duplicate "Get a price" button removed in English, product code added to the WhatsApp message.
 - The 3D model (`kunooz.json`) is unpacked inside the page because the claude.ai viewer blocks `fetch` of `data:` and `blob:` links. Keep `toGLB` and the `IMG_TEXTURES` plugin in `index.html`.
-- Before publishing: decide whether to remove `noindex`, and redirect both packages.sima.sa/kunooz and /kunooz/en.html.
+- Before publishing: redirect both packages.sima.sa/kunooz and /kunooz/en.html.
 - Fadi (Dec 23): wherever Kunooz is shown on other pages, show it in its box. The related cards use `home/page/img/kunooz-case.webp`, on the same light blue background as the home page.
 - The recipient's name was removed from the dedication plate in the gallery photos `closed.webp` and `lid.webp` (draft only; Fadi has not confirmed yet). The untouched photos are in `kunooz/originals/`; copy them back to undo. The live page still shows the name.
 - Pressing the box opens and closes it, like the other product pages (Fadi, Dec 23). A tap during the landmarks tour only stops the tour; pressing a model opens its story.
@@ -111,18 +111,18 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 
 ## Still open
 
-Review of the three product pages before publishing (Dec 23), sent to Fadi, waiting for his answers:
-- Thuluth box text says the drawings are on three sides; the box design (v4) has them on two sides, and text on the back.
-- Kunooz has no dimensions or weight, unlike the two burner pages. Fadi has to supply them.
+Review of the three product pages before publishing (Dec 23), sent to Fadi and answered:
+- Decided by Fadi: the Thuluth box text now says the drawings are «على جانبيها» / "Both sides" (done in the draft).
+- Decided by Fadi: no dimensions or weight on the Kunooz page for now. Kunooz should appear in Google (`noindex` removed from the draft). «خليه نفسه» about the recipient's name was read as: draft photos stay without it, live page untouched for now.
+- Decided by Fadi: Kunooz moves to products.sima.sa with the two burners and comes off packages.sima.sa.
 - Done in the drafts (Dec 23): the WhatsApp message carries the chosen finish (Dar also gets the D/S letter in its code), the Dar and Thuluth box hint says that pressing opens the box, and all three pages have a link preview (`share.jpg`, made by `tools/share.js`) and a tab icon. The preview only works from products.sima.sa, not from the drafts. Check: `tools/tests/t_wa.js`.
 - Added Dec 23 to the three drafts: a link at the top back to the products home page, «→ كل المنتجات المميزة». This link and the related cards choose draft or live addresses by `location.hostname==='products.sima.sa'`, so they need no edit at publishing (`/`, `/incense/dar/`, `/incense/thuluth/`, `/kunooz/`). On the Dar and Thuluth drafts the Kunooz card opens the live packages.sima.sa/kunooz, because its draft is private. Checks: `tools/tests/t_links.js`, `tools/tests/t_kunooz_touch.js`.
-- At publishing: remove `noindex` from Kunooz, and give English its own address (a `#en` link always previews in Arabic).
+- At publishing: give English its own address (a `#en` link always previews in Arabic).
 
 
 - Fadi's review of the Kunooz draft.
 - Fadi's review of the products home page and the Heritage gifts collection.
 - Build the "You may also like" cards on the product pages from `products.json`; they are still written by hand.
 - "You may also like" links: the Dar and Thuluth pages now have a Kunooz card. It opens the live packages.sima.sa/kunooz, because those two drafts are public and the Kunooz draft is private. On products.sima.sa the cards switch to the site's own pages by themselves. Check: `tools/tests/t_relk.js`.
-- The Thuluth box section text still says the drawings are «على ثلاث جهات». A replacement was proposed to Fadi; it is waiting for his approval.
 - The text printed on the Thuluth box itself (from the v4 PDF) is the old long description. That is Fadi's design file, so any change happens there.
 - Bronze finish, and لبيبة knowledge files for these products (a Thuluth file was drafted earlier and has not been uploaded).
