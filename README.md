@@ -39,10 +39,10 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 - **Box linings:** velvet (مخمل), not suede. The Thuluth box is cardboard with no velvet.
 - **Finish picker:** gold or silver is chosen in one place at the top of the page. The 3D burner inside the box follows that choice.
 - **Bronze:** add it as a third finish once Fadi sends the photos.
-- **Gift card (Fadi, Dec 23):** white acrylic, 2 mm, printed with the design as Fadi sent it (beige background). 10 × 10 cm in the standard box, 12 × 12 cm in the VIP box, same design scaled. It replaces the lid pocket in both 3D boxes. The product information card is not shown in 3D; it is added at manufacturing.
-  - Image: `dar/page/box/tex/card.webp` (used by both boxes). Added in the page code by `giftCard()` and the `gift` line in `window.BOX`; the GLB and the Blender builders still have the old pocket, which the page hides.
+- **Gift card (Fadi, Dec 23):** white acrylic, 2 mm, printed with the design as Fadi sent it (beige background). Standard box: 10 × 10 cm, inside the lid in place of the pocket. VIP box: 8 × 10 cm, lying over the tongs; it rises with the burner so the tongs show (Fadi changed this from 12 × 12 in the lid). The lid pocket is hidden in both 3D boxes. The product information card is not shown in 3D; it is added at manufacturing.
+  - Images: `dar/page/box/tex/card.webp` (standard) and `dar/page/vip/card.webp` (VIP). Added in the page code by `giftCard()` and the `gift` line in `window.BOX`; the GLB and the Blender builders still have the old pocket, which the page hides.
   - The opening sentence was corrected on the image to «تعبيرًا عن تقديرنا وامتناننا». The name and company are placeholders («الاسم الكريم», «اسم شركتكم»). The print file is Fadi's and still needs the same correction.
-  - The burner rises less than modelled (`RISE`), and the VIP card sits to the right, so the card stays visible. Check: `tools/tests/t_card.js`.
+  - Standard: the burner rises less than modelled (`RISE`) so it does not hide the card. VIP: `poseGift()` ties the card to the burner's lift. In the model the tray opening is exactly 80 mm wide, so the card rests on the tray rim. Check: `tools/tests/t_card.js`.
 - **Page titles:** «مبخرة الدار» / «Al Dar Incense Burner», with no code in the title.
 - **English:** American spelling.
 

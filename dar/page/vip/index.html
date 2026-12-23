@@ -59,7 +59,7 @@ window.BOX = {
   ext: 'ROW-1401B9', int: 'ROW-1402C', fin: 'D', clasp: '1404',
   product: {ar: 'مبخرة الدار', en: 'Al Dar Incense Burner'},
   burner: 'g',
-  gift: {mm: 120, x: 38, src: '../box/tex/card.webp'}   // gift card inside the lid: white acrylic, 2 mm
+  gift: {w: 80, h: 100, src: 'card.webp'}   // gift card: white acrylic, 2 mm, lies over the tongs and rises with the burner
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.146.0/build/three.min.js"></script>
@@ -147,9 +147,9 @@ const lin = c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
 const tl = new THREE.TextureLoader();
 let lib = {}, mixer, actions = [], dur = 1, dir = 0, time = 0, card = null, center = new THREE.Vector3(0, 120, 0);
 const mats = {}; const clasps = {};
-let burnerObj = null, burnerY = 0; const RISE = .6; // share of the modelled lift, so the burner does not hide the gift card
+let burnerObj = null, burnerY = 0, burnerUp = 1;
 const slider = document.getElementById('t');
-function setTime(x) { time = Math.max(0, Math.min(dur, x)); actions.forEach(a => a.time = time); mixer && mixer.update(0); if (burnerObj) burnerObj.position.y = burnerY + (burnerObj.position.y - burnerY) * RISE; slider.value = Math.round(time / dur * 1000); }
+function setTime(x) { time = Math.max(0, Math.min(dur, x)); actions.forEach(a => a.time = time); mixer && mixer.update(0); if (burnerObj) poseGift(Math.max(0, Math.min(1, (burnerObj.position.y - burnerY) / burnerUp))); slider.value = Math.round(time / dur * 1000); }
 function skin(m, code) {
   if (!m || !lib[code]) return;
   const rep = 100 / lib[code].tile_mm, leather = lib[code].kind === 'leather';
@@ -158,18 +158,25 @@ function skin(m, code) {
   m.map = c; m.bumpMap = h; m.bumpScale = leather ? .6 : .6; m.color.setRGB(1, 1, 1); m.roughness = leather ? .72 : 1; m.envMapIntensity = leather ? 1.25 : 1; m.metalness = 0;
   if ('sheen' in m) m.sheen = 0; m.needsUpdate = true;
 }
-// Gift card on the inside of the lid, in place of the corner pocket. Its top points to the front edge, so it reads upright when the lid is open.
+// Gift card: lies on the tray over the tongs when the box is closed. It rises with the burner, stands beside it and shows the tongs.
+let gift = null;
 function giftCard(root) {
-  const pocket = root.getObjectByName('Lid_Corner_Pocket');
-  if (!pocket || !B.gift) return;
+  const pocket = root.getObjectByName('Lid_Corner_Pocket'), tray = root.getObjectByName('Tray');
+  if (pocket) pocket.visible = false;
+  if (!tray || !B.gift) return;
   root.updateMatrixWorld(true);
-  const b = new THREE.Box3().setFromObject(pocket), mid = new THREE.Box3().setFromObject(root.getObjectByName('Lid')).getCenter(new THREE.Vector3());
+  const b = new THREE.Box3().setFromObject(tray), c0 = b.getCenter(new THREE.Vector3());
   const map = tl.load(B.gift.src); map.encoding = THREE.sRGBEncoding; map.anisotropy = r.capabilities.getMaxAnisotropy();
   const edge = new THREE.MeshStandardMaterial({color: 0xffffff, roughness: .18}), face = new THREE.MeshBasicMaterial({map, toneMapped: false});
-  const c = new THREE.Mesh(new THREE.BoxGeometry(B.gift.mm, B.gift.mm, 2), [edge, edge, edge, edge, face, edge]);
-  c.name = 'Gift_Card'; c.castShadow = c.receiveShadow = true;
-  c.rotation.x = Math.PI / 2; c.position.set(mid.x + (B.gift.x || 0), b.max.y - 1.2, mid.z);
-  root.add(c); c.updateMatrixWorld(true); pocket.parent.attach(c); pocket.visible = false;
+  gift = new THREE.Mesh(new THREE.BoxGeometry(B.gift.w, B.gift.h, 2), [edge, edge, edge, edge, face, edge]);
+  gift.name = 'Gift_Card'; gift.castShadow = gift.receiveShadow = true; gift.rotation.order = 'YXZ';
+  gift.userData = {from: new THREE.Vector3(c0.x, b.max.y + 1.2, c0.z), to: new THREE.Vector3(c0.x + 12, b.max.y + 78, c0.z - 28)};
+  root.add(gift); poseGift(0);
+}
+function poseGift(f) {   // f: 0 = lying in the box, 1 = standing beside the burner
+  if (!gift) return;
+  gift.position.lerpVectors(gift.userData.from, gift.userData.to, f);
+  gift.rotation.x = -Math.PI / 2 + (Math.PI / 2 - .16) * Math.pow(f, 1.3); gift.rotation.y = -.3 * f;
 }
 function frame() {
   const w = box.clientWidth, h = box.clientHeight, narrow = w / h < .9;
@@ -200,7 +207,7 @@ fetch('../box/tex/materials.json').then(x => x.json()).then(j => { lib = j;
     frame();
     mixer = new THREE.AnimationMixer(g.scene);
     g.animations.forEach(c => { const a = mixer.clipAction(c); a.play(); a.paused = true; actions.push(a); dur = Math.max(dur, c.duration); });
-    burnerObj = g.scene.getObjectByName('Burner') || null; actions.forEach(a => a.time = 0); mixer.update(0); if (burnerObj) burnerY = burnerObj.position.y;
+    burnerObj = g.scene.getObjectByName('Burner') || null; if (burnerObj) { const yAt = x => { actions.forEach(a => a.time = x); mixer.update(0); return burnerObj.position.y; }; burnerUp = yAt(dur) - (burnerY = yAt(0)); }
     setTime(0);
   });
 });
