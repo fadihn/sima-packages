@@ -6,6 +6,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كنوز السعودية</title>
 <meta name="claude:search" content="صفحة منتج «كنوز السعودية» من سمة بالعربية والإنجليزية: علبة ثلاثية الأبعاد تُفتح وتُدوَّر، وجولة بين خمسة مجسمات لمعالم تراثية، ومعرض صور بتشطيب ذهبي وفضي وبرونزي، ومنتجات مشابهة. تصميم أزرق داكن بعناوين ذهبية. Treasures of Saudi Arabia gift set, bilingual interactive product page with a 3D case.">
+<meta name="description" content="خمسة مجسمات لأبرز المعالم التراثية في المملكة، محفوظة في علبة جلد سوداء بغطاء أكريلك.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="منتجات سمة المميزة">
+<meta property="og:title" content="كنوز السعودية">
+<meta property="og:description" content="خمسة مجسمات لأبرز المعالم التراثية في المملكة، محفوظة في علبة جلد سوداء بغطاء أكريلك.">
+<meta property="og:url" content="https://products.sima.sa/kunooz/">
+<meta property="og:image" content="https://products.sima.sa/kunooz/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
@@ -530,7 +541,9 @@ $('#gnext').addEventListener('click',()=>gshow(gi+1));
 {let sx=null;const gm=$('#gmain');gm.addEventListener('pointerdown',e=>{sx=e.clientX});gm.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)gshow(gi+((dx<0)===(document.dir==='rtl')?-1:1))})}
 window.galFinish=()=>{gth.children[0].querySelector('img').src=gsrc(0);gshow(0,true)};
 $('#gcount').textContent='1 / '+GS.length;gth.children[0].setAttribute('aria-current','true');
-function setFinish(f){FIN=f;document.querySelectorAll('.fin button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));window.galFinish&&galFinish();window.KZ&&KZ.onFinish&&KZ.onFinish(f)}
+/* رسالة الواتساب تذكر التشطيب المختار */
+function setWa(){const wa='https://wa.me/966501944254?text='+encodeURIComponent(t('wa')+(LANG==='en'?', finish: ':'، التشطيب: ')+t({gold:'t17',silver:'t18',bronze:'t19'}[FIN]));document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa;a.target='_blank';a.rel='noopener'});}
+function setFinish(f){FIN=f;setWa();document.querySelectorAll('.fin button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));window.galFinish&&galFinish();window.KZ&&KZ.onFinish&&KZ.onFinish(f)}
 document.querySelectorAll('.fin').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setFinish(b.dataset.f)}));
 $('#marks').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
 window.KZ={get L(){return L},t,show,setFinish,get fin(){return FIN},reduce};
@@ -546,8 +559,7 @@ function setLang(){
   document.querySelectorAll('[data-k]').forEach(x=>x.textContent=t(x.dataset.k));
   document.querySelectorAll('[data-a]').forEach(x=>x.dataset.a.split(';').forEach(p=>{const [n,k]=p.split(':');x.setAttribute(n,t(k))}));
   const lg=$('#lng');lg.textContent=t('lng');lg.lang=en?'ar':'en';lg.href=en?'#':'#en';
-  const wa='https://wa.me/966501944254?text='+encodeURIComponent(t('wa'));
-  document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa;a.target='_blank';a.rel='noopener'});
+  setWa();
   document.querySelectorAll('[data-rel]').forEach(a=>{a.href=REL[a.dataset.rel]+(en?'#en':'');if(!LIVE){a.target='_blank';a.rel='noopener'}});
   $('#back').href=REL.home+(en?'#en':'');
   chips.innerHTML=L.map((l,i)=>`<button data-i="${i}"><span>${i+1}</span>${l.n}</button>`).join('');

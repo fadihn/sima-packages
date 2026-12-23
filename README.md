@@ -114,9 +114,9 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 Review of the three product pages before publishing (Dec 23), sent to Fadi, waiting for his answers:
 - Thuluth box text says the drawings are on three sides; the box design (v4) has them on two sides, and text on the back.
 - Kunooz has no dimensions or weight, unlike the two burner pages. Fadi has to supply them.
-- The WhatsApp message does not carry the chosen finish. The box hint does not say that pressing opens it (Dar, Thuluth).
+- Done in the drafts (Dec 23): the WhatsApp message carries the chosen finish (Dar also gets the D/S letter in its code), the Dar and Thuluth box hint says that pressing opens the box, and all three pages have a link preview (`share.jpg`, made by `tools/share.js`) and a tab icon. The preview only works from products.sima.sa, not from the drafts. Check: `tools/tests/t_wa.js`.
 - Added Dec 23 to the three drafts: a link at the top back to the products home page, «→ كل المنتجات المميزة». This link and the related cards choose draft or live addresses by `location.hostname==='products.sima.sa'`, so they need no edit at publishing (`/`, `/incense/dar/`, `/incense/thuluth/`, `/kunooz/`). On the Dar and Thuluth drafts the Kunooz card opens the live packages.sima.sa/kunooz, because its draft is private. Checks: `tools/tests/t_links.js`, `tools/tests/t_kunooz_touch.js`.
-- At publishing: add a link preview (og: image, title, description) and an icon to all pages, remove `noindex` from Kunooz, and give English its own address (a `#en` link always previews in Arabic).
+- At publishing: remove `noindex` from Kunooz, and give English its own address (a `#en` link always previews in Arabic).
 
 
 - Fadi's review of the Kunooz draft.
