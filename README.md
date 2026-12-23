@@ -104,7 +104,7 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 - Fadi's review of the Kunooz draft.
 - Fadi's review of the products home page and the Heritage gifts collection.
 - Build the "You may also like" cards on the product pages from `products.json`; they are still written by hand.
-- "You may also like" cards for Kunooz on the Dar and Thuluth pages, and the live links in the Kunooz cards (they point to the drafts for now).
+- "You may also like" links: the Dar and Thuluth pages now have a Kunooz card. It opens the live packages.sima.sa/kunooz, because those two drafts are public and the Kunooz draft is private. At publishing, point every card on the three pages to products.sima.sa (`relK` and `relA` on the burner pages, `REL` on Kunooz). Check: `tools/tests/t_relk.js`.
 - The Thuluth box section text still says the drawings are «على ثلاث جهات». A replacement was proposed to Fadi; it is waiting for his approval.
 - The text printed on the Thuluth box itself (from the v4 PDF) is the old long description. That is Fadi's design file, so any change happens there.
 - Bronze finish, the Al Dar gift card, and لبيبة knowledge files for these products (a Thuluth file was drafted earlier and has not been uploaded).
