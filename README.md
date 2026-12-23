@@ -62,6 +62,8 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 - Changed from the live page: added "You may also like" (Al Dar, Thuluth), American spelling, title without «سمة», gallery arrows fixed (they were reversed in Arabic), duplicate "Get a price" button removed in English, product code added to the WhatsApp message.
 - The 3D model (`kunooz.json`) is unpacked inside the page because the claude.ai viewer blocks `fetch` of `data:` and `blob:` links. Keep `toGLB` and the `IMG_TEXTURES` plugin in `index.html`.
 - Before publishing: change the two links in `REL` in `index.html` to the products.sima.sa pages, decide whether to remove `noindex`, and redirect both packages.sima.sa/kunooz and /kunooz/en.html.
+- Fadi (Dec 23): wherever Kunooz is shown on other pages, show it in its box. The related cards use `home/page/img/kunooz-case.webp`, on the same light blue background as the home page.
+- Gallery photos `closed.webp` and `lid.webp` show a recipient's name on the dedication plate (also on the live page). Fadi was asked whether to remove it.
 - Check: `tools/tests/t_kunooz.js` (usage is on its first line).
 
 ## Folder map
