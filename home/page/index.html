@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>منتجات سمة المميزة</title>
 <meta name="claude:search" content="الصفحة الرئيسية لمنتجات سمة المميزة بالعربية والإنجليزية: المنتجات الجديدة، ومنتج مختار، ومجموعة الهدايا التراثية. SIMA featured products home page and Heritage gifts collection, with cards linking to each product. Dark blue design with gold titles.">
+<meta name="description" content="هدايا فاخرة ومنتجات جديدة مختارة من سمة: مبخرة الدار، مبخرة الثلث، وكنوز السعودية.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="منتجات سمة المميزة">
+<meta property="og:description" content="هدايا فاخرة ومنتجات جديدة مختارة من سمة: مبخرة الدار، مبخرة الثلث، وكنوز السعودية.">
+<meta property="og:url" content="https://products.sima.sa/">
+<meta property="og:image" content="https://products.sima.sa/img/share.jpg">
+<link rel="canonical" href="https://products.sima.sa/">
+<link rel="icon" href="img/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -164,7 +172,7 @@ let view=null;
 addEventListener('hashchange',()=>{const v=location.hash.replace(/^#|-?en$/g,'');render();if(v!==view)scrollTo(0,0);view=v});
 view=location.hash.replace(/^#|-?en$/g,'');
 render();
-fetch('products.json').then(r=>r.json()).then(d=>{D=d;render()});
+fetch('products.json').then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{$('shelf').hidden=true;$('cols').closest('.sec').hidden=true});
 }
 </script>
 </body>

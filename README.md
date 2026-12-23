@@ -56,6 +56,9 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 - Views use the hash: none, `#en`, `#heritage`, `#heritage-en`.
 - Claude's choices, not yet confirmed by Fadi: the page wording, the section «اخترنا لكم», which products are "New" (both burners), and the "made by SIMA" label on Kunooz only (its page says so), and the live address `/incense/dar/`.
 - Before publishing: remove the `/` and `/en` redirects in `products/_redirects` on `main`, and make the English `url` values match the live English pages (Thuluth is at `/en/incense/thuluth/` today, while the drafts use `#en`).
+- Also before publishing (review, Dec 23): redirect the old English address `/en/incense/thuluth/` to `/incense/thuluth/#en`; make sure the three product pages link back to the home page; check that no claude.ai link is left on the live pages. Kunooz has `noindex` (draft and live) while the home, Dar and Thuluth pages do not: Fadi decides.
+- `img/share.jpg` is the WhatsApp/social preview picture and `img/icon.svg` the tab icon. The share picture must be remade when the first three products change.
+- With all pages served at their planned live addresses locally, every link on the home page and the collection opened the right page in both languages.
 - Check: `python3 tools/tests/t_home.py <out dir>`.
 
 ## Kunooz page (draft, Dec 23)
