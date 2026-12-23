@@ -105,7 +105,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 <section class="box3" id="box3"><div class="wrap">
   <span class="lab rv" data-k="t9">اكتشف العلبة</span>
   <h2 class="rv" style="--d:1" data-k="t10">افتحها ودوّرها بنفسك</h2>
-  <p class="hint rv" style="--d:2" data-k="t11">اسحب لتدوير العلبة، واضغط «افتح العلبة» لتخرج لوحة العرض، ثم اضغط على أي مجسم لتتعرّف على قصته.</p>
+  <p class="hint rv" style="--d:2" data-k="t11">اسحب لتدوير العلبة، واضغط عليها لتفتح وتخرج لوحة العرض، ثم اضغط على أي مجسم لتتعرّف على قصته.</p>
   <div class="stage3" id="stage3">
     <canvas id="gl" role="img" aria-label="مجسم ثلاثي الأبعاد للعلبة" data-a="aria-label:t12"></canvas>
     <div class="load" id="load" data-k="t13">جارٍ تحميل المجسم…</div>
@@ -308,7 +308,7 @@ const T={
 "t8": "مرّر لاكتشاف العلبة",
 "t9": "اكتشف العلبة",
 "t10": "افتحها ودوّرها بنفسك",
-"t11": "اسحب لتدوير العلبة، واضغط «افتح العلبة» لتخرج لوحة العرض، ثم اضغط على أي مجسم لتتعرّف على قصته.",
+"t11": "اسحب لتدوير العلبة، واضغط عليها لتفتح وتخرج لوحة العرض، ثم اضغط على أي مجسم لتتعرّف على قصته.",
 "t12": "مجسم ثلاثي الأبعاد للعلبة",
 "t13": "جارٍ تحميل المجسم…",
 "t14": "افتح العلبة",
@@ -370,7 +370,7 @@ const T={
 "t8": "Scroll to explore the case",
 "t9": "Explore the case",
 "t10": "Open it and turn it yourself",
-"t11": "Drag to turn the case, press “Open the case” to bring out the display stand, then click any model to discover its story.",
+"t11": "Drag to turn the case, click it to open and bring out the display stand, then click any model to discover its story.",
 "t12": "3D model of the case",
 "t13": "Loading the 3D model…",
 "t14": "Open the case",
@@ -654,7 +654,8 @@ function fitDist(base){const hf=2*Math.atan(Math.tan(THREE.MathUtils.degToRad(ca
 /* الفتح والإغلاق */
 let open=0, wantOpen=false, idle=true;
 function setOpen(v){if(!v)stopTour();toured=false;wantOpen=v;tourB.hidden=true;tgl.textContent=KZ.t(v?'close':'open');tgl.setAttribute('aria-pressed',v);if(!v)hover(-1);wake()}
-tgl.addEventListener('click',()=>{idle=false;if(!wantOpen){yaw=Math.round(yaw/(2*Math.PI))*2*Math.PI;pitch=.3}else{pitch=.6}setOpen(!wantOpen)});
+const toggle=()=>{if(!ready)return;idle=false;if(!wantOpen){yaw=Math.round(yaw/(2*Math.PI))*2*Math.PI;pitch=.3}else{pitch=.6}setOpen(!wantOpen)};
+tgl.addEventListener('click',toggle);
 
 /* الجولة التلقائية بين المعالم */
 let tourOn=false,tour=-1,tourT=0,toured=false;
@@ -665,7 +666,8 @@ function showCap(i){const l=KZ.L[i];let t=l.t;if(t.length>130){t=t.slice(0,130);
 tourB.addEventListener('click',startTour);
 KZ.onLang=()=>{if(tourOn)showCap(tour);else if(hot>=0)tip.textContent=KZ.L[hot].n};
 cap3.addEventListener('click',()=>{if(tour>=0)KZ.show(tour)});
-cv.addEventListener('pointerdown',()=>stopTour());
+let tapTour=false; /* لمسة أثناء الجولة توقف الجولة فقط */
+cv.addEventListener('pointerdown',()=>{tapTour=tourOn;stopTour()});
 
 /* السحب للتدوير */
 let yaw=-.5,pitch=.6,yawV=-.5,pitchV=.6,drag=null;
@@ -676,15 +678,19 @@ addEventListener('pointermove',e=>{
   else if(e.pointerType==='mouse'&&e.target===cv)pick(e);
 });
 addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;cv.classList.remove('drag');
-  if(d.moved<6){const i=pick(e);if(i>=0&&open>.97){pieces[i].lift=1.6;wake();setTimeout(()=>KZ.show(i),220)}}});
+  if(d.moved<6){const i=pick(e);
+    if(i>=0&&open>.97){pieces[i].lift=1.6;wake();setTimeout(()=>KZ.show(i),220)}
+    else if(!tapTour&&(!wantOpen||onModel(e)))toggle()}}); /* الضغط على العلبة يفتحها ويغلقها كباقي المنتجات */
+function onModel(e){const r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,cam);return ray.intersectObject(group,true).length>0}
+addEventListener('pointercancel',e=>{if(drag&&e.pointerId===drag.id){drag=null;cv.classList.remove('drag')}}); /* تمرير الصفحة باللمس */
 cv.addEventListener('pointerleave',()=>{if(!drag)hover(-1)});
 
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2();let hot=-1;
-function pick(e){if(!ready||open<.97){hover(-1);return -1}const r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,cam);
+function pick(e){if(!ready||open<.97){hover(-1);cv.classList.toggle('pt',ready&&!wantOpen);return -1}const r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,cam);
   const hits=ray.intersectObjects(pieces.map(p=>p.o),true);let i=-1;
   if(hits.length){let o=hits[0].object;while(o&&i<0){i=pieces.findIndex(p=>p.o===o);o=o.parent}}
   hover(i);return i}
-function hover(i){if(i===hot)return;hot=i;cv.classList.toggle('pt',i>=0);tip.classList.toggle('on',i>=0);if(i>=0)tip.textContent=KZ.L[i].n;if(tourOn)tip.classList.remove('on');wake()}
+function hover(i){if(i===hot)return;hot=i;cv.classList.toggle('pt',i>=0||!wantOpen);tip.classList.toggle('on',i>=0);if(i>=0)tip.textContent=KZ.L[i].n;if(tourOn)tip.classList.remove('on');wake()}
 
 /* الرسم عند الحاجة فقط */
 let raf=0,visible=true,last=performance.now();

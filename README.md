@@ -70,6 +70,7 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 - Before publishing: change the two links in `REL` in `index.html` to the products.sima.sa pages, decide whether to remove `noindex`, and redirect both packages.sima.sa/kunooz and /kunooz/en.html.
 - Fadi (Dec 23): wherever Kunooz is shown on other pages, show it in its box. The related cards use `home/page/img/kunooz-case.webp`, on the same light blue background as the home page.
 - The recipient's name was removed from the dedication plate in the gallery photos `closed.webp` and `lid.webp` (draft only; Fadi has not confirmed yet). The untouched photos are in `kunooz/originals/`; copy them back to undo. The live page still shows the name.
+- Pressing the box opens and closes it, like the other product pages (Fadi, Dec 23). A tap during the landmarks tour only stops the tour; pressing a model opens its story.
 - Check: `tools/tests/t_kunooz.js` (usage is on its first line).
 
 ## Folder map
@@ -109,6 +110,14 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 - In VIP mode the page shows a VIP badge, and these change: the code, the description, specs rows 4–6, the box text and the WhatsApp message.
 
 ## Still open
+
+Review of the three product pages before publishing (Dec 23), sent to Fadi, waiting for his answers:
+- Thuluth box text says the drawings are on three sides; the box design (v4) has them on two sides, and text on the back.
+- Kunooz has no dimensions or weight, unlike the two burner pages. Fadi has to supply them.
+- Kunooz says "five regions" (مناطق), but Jeddah, AlUla and Diriyah are not regions. Proposed «5 وجهات».
+- The WhatsApp message does not carry the chosen finish. The box hint does not say that pressing opens it (Dar, Thuluth).
+- At publishing: add a link preview (og: image, title, description) and an icon to all pages, remove `noindex` from Kunooz, and give English its own address (a `#en` link always previews in Arabic).
+
 
 - Fadi's review of the Kunooz draft.
 - Fadi's review of the products home page and the Heritage gifts collection.
