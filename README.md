@@ -63,7 +63,7 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 - The 3D model (`kunooz.json`) is unpacked inside the page because the claude.ai viewer blocks `fetch` of `data:` and `blob:` links. Keep `toGLB` and the `IMG_TEXTURES` plugin in `index.html`.
 - Before publishing: change the two links in `REL` in `index.html` to the products.sima.sa pages, decide whether to remove `noindex`, and redirect both packages.sima.sa/kunooz and /kunooz/en.html.
 - Fadi (Dec 23): wherever Kunooz is shown on other pages, show it in its box. The related cards use `home/page/img/kunooz-case.webp`, on the same light blue background as the home page.
-- Gallery photos `closed.webp` and `lid.webp` show a recipient's name on the dedication plate (also on the live page). Fadi was asked whether to remove it.
+- The recipient's name was removed from the dedication plate in the gallery photos `closed.webp` and `lid.webp` (draft only; Fadi has not confirmed yet). The untouched photos are in `kunooz/originals/`; copy them back to undo. The live page still shows the name.
 - Check: `tools/tests/t_kunooz.js` (usage is on its first line).
 
 ## Folder map
