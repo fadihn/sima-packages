@@ -1,6 +1,6 @@
 # SIMA featured products: handoff (Dec 23, 2026)
 
-This `work` branch holds the working files for the SIMA featured-products project. It is **not deployed**: both Cloudflare Pages projects build only from `main` and preview deployments are off.
+This `work` branch holds the working files for the SIMA featured-products project. **The site went live on Dec 23, 2026** (Fadi said «ارفعهم على الموقع»). This branch itself is not deployed: both Cloudflare Pages projects build only from `main` and preview deployments are off.
 
 Talk to Fadi in Jordanian Arabic. Page text is Modern Standard Arabic (فصحى), with an English version. Propose changes before making them. Folder and file names are always in English.
 
@@ -8,11 +8,11 @@ Talk to Fadi in Jordanian Arabic. Page text is Modern Standard Arabic (فصحى)
 
 | Page | Draft (claude.ai artifact, public link) | Live site |
 |---|---|---|
-| Al Dar Incense Burner (مبخرة الدار) S-19229 / VIP S-19228 | https://claude.ai/artifact/5L7E42BgZUrqECg6FQqT3J | not yet |
-| Thuluth Incense Burner (مبخرة الثلث) S-19311 | https://claude.ai/artifact/5Saw3R6snn2NPJiaspSNbR | products.sima.sa/incense/thuluth (old version) |
-| Products home + Heritage gifts (هدايا تراثية) | https://claude.ai/artifact/SbDbnXFru5aZ5a5xhD1cue (private, waiting for Fadi's review) | not yet (`/` redirects to Thuluth) |
+| Al Dar Incense Burner (مبخرة الدار) S-19229 / VIP S-19228 | https://claude.ai/artifact/5L7E42BgZUrqECg6FQqT3J | products.sima.sa/incense/dar/ (live Dec 23) |
+| Thuluth Incense Burner (مبخرة الثلث) S-19311 | https://claude.ai/artifact/5Saw3R6snn2NPJiaspSNbR | products.sima.sa/incense/thuluth/ (live Dec 23) |
+| Products home + Heritage gifts (هدايا تراثية) | https://claude.ai/artifact/SbDbnXFru5aZ5a5xhD1cue (private) | products.sima.sa/ (live Dec 23) |
 | Al Dar box alone (internal, private) | https://claude.ai/artifact/CTgfVC2Cmqt3TuCjBmgdQG | — |
-| Kunooz (كنوز السعودية) S-19300 | https://claude.ai/artifact/Vr8M72VHmM8J2QkooRUg4w (private, waiting for Fadi's review) | packages.sima.sa/kunooz (+ /kunooz/en.html) |
+| Kunooz (كنوز السعودية) S-19300 | https://claude.ai/artifact/Vr8M72VHmM8J2QkooRUg4w (private) | products.sima.sa/kunooz/ (live Dec 23) |
 
 Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1aac-4be6-8e00-1614d918be98`, Dar box `5cce4e8b-436b-4526-ad42-c0a46873836d`, products home `cf3b8500-e1da-4ce9-99f0-994860fa8859`, Kunooz `e99bdacf-37bc-478e-9ed2-ec6a58a26fd8`. Dar and Thuluth are shared as public, so republishing needs `shared_live: "public"` and the artifact title.
 
@@ -46,7 +46,7 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 - **Page titles:** «مبخرة الدار» / «Al Dar Incense Burner», with no code in the title.
 - **English:** American spelling.
 
-## Products home page (draft, Dec 23)
+## Products home page
 
 - `home/page/` is the full artifact: `index.html` (page and code), `products.json` (the data file) and `img/`.
 - **Adding a product** means adding one entry to `products.json` plus its image (transparent background, trimmed). `tags`: `new` shows a «جديد» label on its card. `collection` puts it in that collection. `size` is the image width and height.
@@ -61,15 +61,15 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 - With all pages served at their planned live addresses locally, every link on the home page and the collection opened the right page in both languages.
 - Check: `python3 tools/tests/t_home.py <out dir>`.
 
-## Publishing plan (only after «ارفعها»)
+## Publishing
 
-Fadi confirmed on Dec 23 that all three products go on products.sima.sa and Kunooz comes off packages.sima.sa.
+First published on Dec 23, 2026 (commits 67ef5ea and ae9e11a on `main`): the home page and all three products went to products.sima.sa, and Kunooz came off packages.sima.sa. **Every later update also needs Fadi's «ارفعها».** To publish one:
 
 1. Check out `main` in a separate folder and run `python3 tools/build_site.py <that folder>` from this branch. It rebuilds `products/`, deletes `kunooz/`, and writes both `_redirects` files. It does not commit or push.
 2. Review the diff, then commit and push to `main`. Both sites build from it: packages.sima.sa from the root, products.sima.sa from `products/`.
 3. Open the live pages, the old Kunooz links (`packages.sima.sa/kunooz` and `/kunooz/en.html`) and the old Thuluth English link.
 
-Tested locally with `wrangler pages dev`: the pages and every redirect work. The packages.sima.sa home page has no link to Kunooz, so nothing else changes there. The old Kunooz link opens the new page only once products.sima.sa has finished building, so check that first.
+Checked live on Dec 23: every page and file, the links between them, the redirects, and the box opening by a press on all three products. The packages.sima.sa home page has no link to Kunooz, so nothing else changes there. The old Kunooz link opens the new page only once products.sima.sa has finished building, so check that first.
 
 ## Kunooz page (draft, Dec 23)
 
@@ -128,11 +128,9 @@ Review of the three product pages before publishing (Dec 23), sent to Fadi and a
 - Decided by Fadi: Kunooz moves to products.sima.sa with the two burners and comes off packages.sima.sa.
 - Done in the drafts (Dec 23): the WhatsApp message carries the chosen finish (Dar also gets the D/S letter in its code), the Dar and Thuluth box hint says that pressing opens the box, and all three pages have a link preview (`share.jpg`, made by `tools/share.js`) and a tab icon. The preview only works from products.sima.sa, not from the drafts. Check: `tools/tests/t_wa.js`.
 - Added Dec 23 to the three drafts: a link at the top back to the products home page, «→ كل المنتجات المميزة». This link and the related cards choose draft or live addresses by `location.hostname==='products.sima.sa'`, so they need no edit at publishing (`/`, `/incense/dar/`, `/incense/thuluth/`, `/kunooz/`). On the Dar and Thuluth drafts the Kunooz card opens the live packages.sima.sa/kunooz, because its draft is private. Checks: `tools/tests/t_links.js`, `tools/tests/t_kunooz_touch.js`.
-- At publishing: give English its own address (a `#en` link always previews in Arabic).
+- Not done: English has no address of its own, so a shared `#en` link previews in Arabic and Google sees mainly the Arabic pages.
 
 
-- Fadi's review of the Kunooz draft.
-- Fadi's review of the products home page and the Heritage gifts collection.
 - Build the "You may also like" cards on the product pages from `products.json`; they are still written by hand.
 - "You may also like" links: the Dar and Thuluth pages now have a Kunooz card. It opens the live packages.sima.sa/kunooz, because those two drafts are public and the Kunooz draft is private. On products.sima.sa the cards switch to the site's own pages by themselves. Check: `tools/tests/t_relk.js`.
 - The text printed on the Thuluth box itself (from the v4 PDF) is the old long description. That is Fadi's design file, so any change happens there.
@@ -145,5 +143,5 @@ Review of the three product pages before publishing (Dec 23), sent to Fadi and a
 - Fadi has not reviewed it. It is **not in Respond.io**; show Fadi the final text before it goes there.
 - `[ناقص]` marks what no source states: prices by quantity, what the price includes, minimum quantity, lead time, delivery, payment, whether the Al Dar gift card text can be customized, the Thuluth logo print area and gift card, and selling one Kunooz model alone. Do not guess these. The file tells لبيبة to pass such questions to an employee.
 - The transfer rules and the details collected before a transfer are Claude's proposal, not Fadi's decision.
-- The links are the planned products.sima.sa addresses. On Dec 23 only the Thuluth page was live (old version); Al Dar and Kunooz returned 404. Upload the file after publishing, and update the English links if English gets its own address.
+- The links are the planned products.sima.sa addresses. All of them are live since Dec 23. Update the English links if English gets its own address.
 - When a product page changes, change this file too.
