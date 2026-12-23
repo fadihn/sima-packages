@@ -134,4 +134,14 @@ Review of the three product pages before publishing (Dec 23), sent to Fadi and a
 - Build the "You may also like" cards on the product pages from `products.json`; they are still written by hand.
 - "You may also like" links: the Dar and Thuluth pages now have a Kunooz card. It opens the live packages.sima.sa/kunooz, because those two drafts are public and the Kunooz draft is private. On products.sima.sa the cards switch to the site's own pages by themselves. Check: `tools/tests/t_relk.js`.
 - The text printed on the Thuluth box itself (from the v4 PDF) is the old long description. That is Fadi's design file, so any change happens there.
-- Bronze finish, and لبيبة knowledge files for these products (a Thuluth file was drafted earlier and has not been uploaded).
+- Bronze finish for Al Dar.
+- لبيبة knowledge file: see the next section.
+
+## لبيبة knowledge file (first draft, Dec 23)
+
+- `labiba/featured-products.md` covers the three products in one Arabic file, with short English descriptions. Respond.io accepts `.md` files (20 MB each). It replaces the earlier Thuluth draft.
+- Fadi has not reviewed it. It is **not in Respond.io**; show Fadi the final text before it goes there.
+- `[ناقص]` marks what no source states: prices by quantity, what the price includes, minimum quantity, lead time, delivery, payment, whether the Al Dar gift card text can be customized, the Thuluth logo print area and gift card, and selling one Kunooz model alone. Do not guess these. The file tells لبيبة to pass such questions to an employee.
+- The transfer rules and the details collected before a transfer are Claude's proposal, not Fadi's decision.
+- The links are the planned products.sima.sa addresses. On Dec 23 only the Thuluth page was live (old version); Al Dar and Kunooz returned 404. Upload the file after publishing, and update the English links if English gets its own address.
+- When a product page changes, change this file too.
