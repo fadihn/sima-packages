@@ -113,6 +113,7 @@ Review of the three product pages before publishing (Dec 23), sent to Fadi, wait
 - Kunooz has no dimensions or weight, unlike the two burner pages. Fadi has to supply them.
 - Kunooz says "five regions" (مناطق), but Jeddah, AlUla and Diriyah are not regions. Proposed «5 وجهات».
 - The WhatsApp message does not carry the chosen finish. The box hint does not say that pressing opens it (Dar, Thuluth).
+- Added Dec 23 to the three drafts: a link at the top back to the products home page, «→ كل المنتجات المميزة». This link and the related cards choose draft or live addresses by `location.hostname==='products.sima.sa'`, so they need no edit at publishing (`/`, `/incense/dar/`, `/incense/thuluth/`, `/kunooz/`). On the Dar and Thuluth drafts the Kunooz card opens the live packages.sima.sa/kunooz, because its draft is private. Checks: `tools/tests/t_links.js`, `tools/tests/t_kunooz_touch.js`.
 - At publishing: add a link preview (og: image, title, description) and an icon to all pages, remove `noindex` from Kunooz, and give English its own address (a `#en` link always previews in Arabic).
 
 
