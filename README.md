@@ -10,10 +10,11 @@ Talk to Fadi in Jordanian Arabic. Page text is Modern Standard Arabic (فصحى)
 |---|---|---|
 | Al Dar Incense Burner (مبخرة الدار) S-19229 / VIP S-19228 | https://claude.ai/artifact/5L7E42BgZUrqECg6FQqT3J | not yet |
 | Thuluth Incense Burner (مبخرة الثلث) S-19311 | https://claude.ai/artifact/5Saw3R6snn2NPJiaspSNbR | products.sima.sa/incense/thuluth (old version) |
+| Products home + Heritage gifts (هدايا تراثية) | https://claude.ai/artifact/SbDbnXFru5aZ5a5xhD1cue (private, waiting for Fadi's review) | not yet (`/` redirects to Thuluth) |
 | Al Dar box alone (internal, private) | https://claude.ai/artifact/CTgfVC2Cmqt3TuCjBmgdQG | — |
 | Kunooz (كنوز السعودية) S-19300 | not copied yet | packages.sima.sa/kunooz (+ /kunooz/en.html) |
 
-Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1aac-4be6-8e00-1614d918be98`, Dar box `5cce4e8b-436b-4526-ad42-c0a46873836d`. Dar and Thuluth are shared as public, so republishing needs `shared_live: "public"` and the artifact title.
+Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1aac-4be6-8e00-1614d918be98`, Dar box `5cce4e8b-436b-4526-ad42-c0a46873836d`, products home `cf3b8500-e1da-4ce9-99f0-994860fa8859`. Dar and Thuluth are shared as public, so republishing needs `shared_live: "public"` and the artifact title.
 
 ## Agreed plan (Fadi, Dec 23)
 
@@ -41,6 +42,17 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 - **Gift card:** Fadi will send a design for the Al Dar gift card. It is meant to go in the lid pocket of the 3D box.
 - **Page titles:** «مبخرة الدار» / «Al Dar Incense Burner», with no code in the title.
 - **English:** American spelling.
+
+## Products home page (draft, Dec 23)
+
+- `home/page/` is the full artifact: `index.html` (page and code), `products.json` (the data file) and `img/`.
+- **Adding a product** means adding one entry to `products.json` plus its image (transparent background, trimmed). `tags`: `new` puts it under «جديدنا», `sima` under «من صنع سمة». `collection` puts it in that collection. `size` is the image width and height.
+- The picture at the top (the stepped display) names its three products by id in `index.html`.
+- `url` is the address on products.sima.sa and `draft` is the one used everywhere else, so nothing changes in the page when it goes live.
+- Views use the hash: none, `#en`, `#heritage`, `#heritage-en`.
+- Claude's choices, not yet confirmed by Fadi: the page wording, which products are "New" (both burners) and "Made by SIMA" (Kunooz only, because its page says so), and the live address `/incense/dar/`.
+- Before publishing: remove the `/` and `/en` redirects in `products/_redirects` on `main`, and make the English `url` values match the live English pages (Thuluth is at `/en/incense/thuluth/` today, while the drafts use `#en`).
+- Check: `python3 tools/tests/t_home.py <out dir>`.
 
 ## Folder map
 
@@ -80,7 +92,9 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 
 ## Still open
 
-- Kunooz artifact copy, the products home page, the Heritage gifts collection and the products.json data file.
+- Kunooz artifact copy. Once its draft exists, put its link in `draft` in `home/page/products.json` (it points to packages.sima.sa/kunooz for now) and update the artifact.
+- Fadi's review of the products home page and the Heritage gifts collection.
+- Build the "You may also like" cards on the product pages from `products.json`; they are still written by hand.
 - "You may also like" cards for Kunooz on the Dar and Thuluth pages, and the reverse links from Kunooz once everything is live.
 - The Thuluth box section text still says the drawings are «على ثلاث جهات». A replacement was proposed to Fadi; it is waiting for his approval.
 - The text printed on the Thuluth box itself (from the v4 PDF) is the old long description. That is Fadi's design file, so any change happens there.
