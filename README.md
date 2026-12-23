@@ -12,9 +12,9 @@ Talk to Fadi in Jordanian Arabic. Page text is Modern Standard Arabic (فصحى)
 | Thuluth Incense Burner (مبخرة الثلث) S-19311 | https://claude.ai/artifact/5Saw3R6snn2NPJiaspSNbR | products.sima.sa/incense/thuluth (old version) |
 | Products home + Heritage gifts (هدايا تراثية) | https://claude.ai/artifact/SbDbnXFru5aZ5a5xhD1cue (private, waiting for Fadi's review) | not yet (`/` redirects to Thuluth) |
 | Al Dar box alone (internal, private) | https://claude.ai/artifact/CTgfVC2Cmqt3TuCjBmgdQG | — |
-| Kunooz (كنوز السعودية) S-19300 | not copied yet | packages.sima.sa/kunooz (+ /kunooz/en.html) |
+| Kunooz (كنوز السعودية) S-19300 | https://claude.ai/artifact/Vr8M72VHmM8J2QkooRUg4w (private, waiting for Fadi's review) | packages.sima.sa/kunooz (+ /kunooz/en.html) |
 
-Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1aac-4be6-8e00-1614d918be98`, Dar box `5cce4e8b-436b-4526-ad42-c0a46873836d`, products home `cf3b8500-e1da-4ce9-99f0-994860fa8859`. Dar and Thuluth are shared as public, so republishing needs `shared_live: "public"` and the artifact title.
+Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1aac-4be6-8e00-1614d918be98`, Dar box `5cce4e8b-436b-4526-ad42-c0a46873836d`, products home `cf3b8500-e1da-4ce9-99f0-994860fa8859`, Kunooz `e99bdacf-37bc-478e-9ed2-ec6a58a26fd8`. Dar and Thuluth are shared as public, so republishing needs `shared_live: "public"` and the artifact title.
 
 ## Agreed plan (Fadi, Dec 23)
 
@@ -53,6 +53,15 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 - Claude's choices, not yet confirmed by Fadi: the page wording, which products are "New" (both burners) and "Made by SIMA" (Kunooz only, because its page says so), and the live address `/incense/dar/`.
 - Before publishing: remove the `/` and `/en` redirects in `products/_redirects` on `main`, and make the English `url` values match the live English pages (Thuluth is at `/en/incense/thuluth/` today, while the drafts use `#en`).
 - Check: `python3 tools/tests/t_home.py <out dir>`.
+
+## Kunooz page (draft, Dec 23)
+
+- `kunooz/page/` is the full artifact, copied from the live page (`kunooz/` on `main`), with the same design and Arabic text.
+- Arabic and English are now one page (`#en`), like the other drafts. The live site has two files (`index.html`, `en.html`).
+- Changed from the live page: added "You may also like" (Al Dar, Thuluth), American spelling, title without «سمة», gallery arrows fixed (they were reversed in Arabic), duplicate "Get a price" button removed in English, product code added to the WhatsApp message.
+- The 3D model (`kunooz.json`) is unpacked inside the page because the claude.ai viewer blocks `fetch` of `data:` and `blob:` links. Keep `toGLB` and the `IMG_TEXTURES` plugin in `index.html`.
+- Before publishing: change the two links in `REL` in `index.html` to the products.sima.sa pages, decide whether to remove `noindex`, and redirect both packages.sima.sa/kunooz and /kunooz/en.html.
+- Check: `tools/tests/t_kunooz.js` (usage is on its first line).
 
 ## Folder map
 
@@ -93,9 +102,10 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 ## Still open
 
 - Kunooz artifact copy. Once its draft exists, put its link in `draft` in `home/page/products.json` (it points to packages.sima.sa/kunooz for now) and update the artifact.
+- Fadi's review of the Kunooz draft.
 - Fadi's review of the products home page and the Heritage gifts collection.
 - Build the "You may also like" cards on the product pages from `products.json`; they are still written by hand.
-- "You may also like" cards for Kunooz on the Dar and Thuluth pages, and the reverse links from Kunooz once everything is live.
+- "You may also like" cards for Kunooz on the Dar and Thuluth pages, and the live links in the Kunooz cards (they point to the drafts for now).
 - The Thuluth box section text still says the drawings are «على ثلاث جهات». A replacement was proposed to Fadi; it is waiting for his approval.
 - The text printed on the Thuluth box itself (from the v4 PDF) is the old long description. That is Fadi's design file, so any change happens there.
 - Bronze finish, the Al Dar gift card, and لبيبة knowledge files for these products (a Thuluth file was drafted earlier and has not been uploaded).
