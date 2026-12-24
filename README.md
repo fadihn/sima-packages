@@ -57,6 +57,7 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 - Layout (Dec 23): the display, then one section per collection with its product cards. Fadi: **all three products are designed and made by SIMA**, so the page says it once under the title and there is no «من صنع سمة» or «اخترنا لكم» section. When a second collection is added, each section shows three products and a link to its own page.
 - Not yet confirmed by Fadi: the «جديد» label on the two burners.
 - Fadi (Dec 23): all pages may appear on Google; «ذهبي» stays as the finish name on Al Dar; the store button works.
+- Dec 24: Fadi asked for Thuluth in gold on the home page, to match the others. Done in the draft and share picture; **not live yet, waiting for «ارفعها»**. The Thuluth page itself still opens on silver.
 - `img/share.jpg` is the WhatsApp/social preview picture and `img/icon.svg` the tab icon. The share picture must be remade when the first three products change.
 - With all pages served at their planned live addresses locally, every link on the home page and the collection opened the right page in both languages.
 - Check: `python3 tools/tests/t_home.py <out dir>`.
