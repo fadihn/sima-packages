@@ -36,9 +36,9 @@
         "ar": "يلتف حولها نقش بخط الثلث العربي، ويمكن طباعة شعار جهتك بالألوان على علبتها.",
         "en": "Wrapped in Thuluth Arabic calligraphy. Your organization’s logo can be printed in color on its box."
       },
-      "finishes": ["silver", "gold"],
-      "image": "img/thuluth.webp",
-      "size": [468, 581],
+      "finishes": ["gold", "silver"],
+      "image": "img/thuluth-gold.webp",
+      "size": [476, 578],
       "url": { "ar": "/incense/thuluth/", "en": "/incense/thuluth/#en" },
       "draft": { "ar": "https://claude.ai/artifact/5Saw3R6snn2NPJiaspSNbR", "en": "https://claude.ai/artifact/5Saw3R6snn2NPJiaspSNbR#en" }
     },
