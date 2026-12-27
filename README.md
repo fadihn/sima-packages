@@ -78,6 +78,7 @@ Checked live on Dec 23: every page and file, the links between them, the redirec
 - Arabic and English are now one page (`#en`), like the other drafts. The live site has two files (`index.html`, `en.html`).
 - Changed from the live page: added "You may also like" (Al Dar, Thuluth), American spelling, title without «سمة», gallery arrows fixed (they were reversed in Arabic), duplicate "Get a price" button removed in English, product code added to the WhatsApp message.
 - The 3D model (`kunooz.json`) is unpacked inside the page because the claude.ai viewer blocks `fetch` of `data:` and `blob:` links. Keep `toGLB` and the `IMG_TEXTURES` plugin in `index.html`.
+- Codes by finish (Fadi, Dec 27): S-19300D gold, S-19300S silver, S-19300Z bronze. The code on the page and in the WhatsApp message follows the chosen finish. In the draft; not live until Fadi says «ارفعها». Cards on other pages keep the plain S-19300, as they do for Al Dar.
 - Fadi (Dec 27): the numbered landmark buttons under the 3D box run left to right in Arabic too (1 on the left), matching the models in the case. The five name buttons under the photo gallery follow the same order (Claude's choice, told to Fadi). Live since Dec 27 (commit 8ef1a0e on `main`).
 - Fadi (Dec 23): wherever Kunooz is shown on other pages, show it in its box. The related cards use `home/page/img/kunooz-case.webp`, on the same light blue background as the home page.
 - The dedication plate keeps its name in all Kunooz photos: it is a generic sample name that shows a name goes there (Fadi, Dec 23). Do not remove it.
