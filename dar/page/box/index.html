@@ -59,7 +59,7 @@ window.BOX = {
   ext: 'ROW-1401B9', int: 'ROW-1402C', fin: 'D', clasp: '1404',
   product: {ar: 'مبخرة الدار', en: 'Al Dar Incense Burner'},
   burner: 'g',
-  gift: {mm: 100, src: 'tex/card.webp'}   // gift card inside the lid: white acrylic, 2 mm
+  gift: {w: 80, h: 100, src: 'tex/card-8x10.webp'}   // gift card inside the lid: white acrylic, 2 mm
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.146.0/build/three.min.js"></script>
@@ -166,7 +166,7 @@ function giftCard(root) {
   const b = new THREE.Box3().setFromObject(pocket), mid = new THREE.Box3().setFromObject(root.getObjectByName('Lid')).getCenter(new THREE.Vector3());
   const map = tl.load(B.gift.src); map.encoding = THREE.sRGBEncoding; map.anisotropy = r.capabilities.getMaxAnisotropy();
   const edge = new THREE.MeshStandardMaterial({color: 0xffffff, roughness: .18}), face = new THREE.MeshBasicMaterial({map, toneMapped: false});
-  const c = new THREE.Mesh(new THREE.BoxGeometry(B.gift.mm, B.gift.mm, 2), [edge, edge, edge, edge, face, edge]);
+  const c = new THREE.Mesh(new THREE.BoxGeometry(B.gift.w, B.gift.h, 2), [edge, edge, edge, edge, face, edge]);
   c.name = 'Gift_Card'; c.castShadow = c.receiveShadow = true;
   c.rotation.x = Math.PI / 2; c.position.set(mid.x + (B.gift.x || 0), b.max.y - 1.2, mid.z);
   root.add(c); c.updateMatrixWorld(true); pocket.parent.attach(c); pocket.visible = false;
