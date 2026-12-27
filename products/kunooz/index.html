@@ -106,6 +106,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
 .chips button{font:700 14px Almarai,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:42px;cursor:pointer;display:flex;gap:8px;align-items:center;transition:border-color .3s,transform .3s var(--ease)}
 .chips button span{color:var(--gold)}
+/* الترتيب من اليسار لليمين باللغتين، ليكون كل زر في جهة مجسّمه داخل العلبة */
+.chips,.marks{direction:ltr}[dir=rtl] :is(.chips,.marks) button{direction:rtl}
 .chips button:hover{border-color:var(--gold);transform:translateY(-2px)}
 .cap3{position:absolute;z-index:3;left:50%;bottom:10px;transform:translate(-50%,10px);width:min(560px,92%);background:rgba(20,30,46,.92);border:1px solid var(--line);border-radius:10px;padding:10px 16px;text-align:start;opacity:0;transition:opacity .4s,transform .5s var(--ease);pointer-events:none;cursor:pointer}
 .cap3.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
