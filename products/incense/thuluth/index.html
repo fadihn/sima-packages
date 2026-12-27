@@ -93,7 +93,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 <section class="hero"><div class="wrap hgrid">
 <div>
 <h1 data-k="name"></h1>
-<p class="en"><bdi dir="ltr">S-19311</bdi></p>
+<p class="en"><bdi dir="ltr" id="pcode">S-19311-SL</bdi></p>
 <p class="d" data-k="desc"></p>
 <ul class="chips">
 <li><span data-k="c1"></span><b data-k="c1v"></b></li>
@@ -206,7 +206,7 @@ for(const k in sets)for(let i=1;i<=N;i++){const im=new Image();im.alt='';im.src=
  im.onload=im.onerror=()=>{if(--left===0)$('ld')?.remove()};st.insertBefore(im,hint);sets[k].im.push(im)}
 function show(i){cur=((i%N)+N)%N;for(const k in sets)sets[k].im.forEach((m,j)=>m.classList.toggle('on',k===col&&j===cur));rng.value=cur;num.textContent=(cur+1)+' / '+N}
 show(0);
-document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{COL=col=b.dataset.c;setWa();document.querySelectorAll('[data-c]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});show(0)}));
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{COL=col=b.dataset.c;setWa();{const e=document.getElementById('pcode');if(e)e.textContent='S-19311'+(COL==='s'?'-SL':'-GD')}document.querySelectorAll('[data-c]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});show(0)}));
 let down=false,x0=0,f0=0;
 st.addEventListener('pointerdown',e=>{down=true;x0=e.clientX;f0=cur;st.setPointerCapture(e.pointerId);st.classList.add('drag');hint.classList.add('off')});
 st.addEventListener('pointermove',e=>{if(down)show(f0+Math.round(-(e.clientX-x0)/Math.max(16,st.clientWidth/(N*1.3))))});

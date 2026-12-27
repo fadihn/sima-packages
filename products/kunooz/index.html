@@ -165,7 +165,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 </style>
 <section class="close"><div class="wrap">
   <h2 class="rv" data-k="t20">تفاصيل المنتج</h2>
-  <div class="pid rv" style="--d:1"><x-t data-k="t21">رقم المنتج:</x-t> <bdi dir="ltr" id="pcode">S-19300D</bdi></div>
+  <div class="pid rv" style="--d:1"><x-t data-k="t21">رقم المنتج:</x-t> <bdi dir="ltr" id="pcode">S-19300-GD</bdi></div>
   <div class="fin finD rv" style="--d:2" role="group" aria-label="لون التشطيب" data-a="aria-label:t16">
     <button data-f="gold" aria-pressed="true"><i style="background:linear-gradient(135deg,#f3d58a,#b8862f)"></i><x-t data-k="t17">ذهبي</x-t></button>
     <button data-f="silver" aria-pressed="false"><i style="background:linear-gradient(135deg,#f2f2f2,#8d9399)"></i><x-t data-k="t18">فضي</x-t></button>
@@ -543,7 +543,7 @@ $('#gnext').addEventListener('click',()=>gshow(gi+1));
 window.galFinish=()=>{gth.children[0].querySelector('img').src=gsrc(0);gshow(0,true)};
 $('#gcount').textContent='1 / '+GS.length;gth.children[0].setAttribute('aria-current','true');
 /* الكود ورسالة الواتساب حسب التشطيب المختار: D ذهبي، S فضي، Z برونزي */
-function setWa(){const code='S-19300'+{gold:'D',silver:'S',bronze:'Z'}[FIN];$('#pcode').textContent=code;
+function setWa(){const code='S-19300'+{gold:'-GD',silver:'-SL',bronze:'-BZ'}[FIN];$('#pcode').textContent=code;
   const wa='https://wa.me/966501944254?text='+encodeURIComponent(t('wa').replace('S-19300',code)+(LANG==='en'?', finish: ':'، التشطيب: ')+t({gold:'t17',silver:'t18',bronze:'t19'}[FIN]));document.querySelectorAll('[data-wa]').forEach(a=>{a.href=wa;a.target='_blank';a.rel='noopener'});}
 function setFinish(f){FIN=f;setWa();document.querySelectorAll('.fin button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));window.galFinish&&galFinish();window.KZ&&KZ.onFinish&&KZ.onFinish(f)}
 document.querySelectorAll('.fin').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setFinish(b.dataset.f)}));
