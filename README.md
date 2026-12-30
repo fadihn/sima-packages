@@ -62,6 +62,16 @@ Artifact slugs: Dar `230f85c8-1a32-49ad-8689-9819150c669d`, Thuluth `23f70f61-1a
 - With all pages served at their planned live addresses locally, every link on the home page and the collection opened the right page in both languages.
 - Check: `python3 tools/tests/t_home.py <out dir>`.
 
+## Nomas catalogue links (draft, Dec 30)
+
+- Fadi asked for links to the Nomas 2027 catalogue (products.sima.sa/nomas/) on the home page and the three product pages. **Not live: waits for «ارفعها».** The placement is Claude's suggestion, not yet confirmed: a «كتالوج نوماس» link in the header, and a section before the footer (larger on the home page, after the product cards).
+- `tools/nomas.py` writes both into the four pages; change the text or look there and run it again. The link opens Nomas in the page's language (`?lang=ar` / `?lang=en`).
+- On phones the Kunooz header has no room beside its price button, so only the section shows there.
+- The home page pictures are catalogue photos without a customer's name or logo.
+- The Nomas page is made outside this project and lives only on `main` (`products/nomas/`). `build_site.py` leaves it alone.
+- Finish codes changed on `main` outside this project (commits 3f90d9c, 3a6ca25): -GD gold, -SL silver, -BZ bronze. Copied back here Dec 30; older code notes in this file (D/S/Z) are out of date. The live Al Dar WhatsApp message still says S-19229D / S; fixed in the draft.
+- Check: `tools/tests/t_nomas.js`.
+
 ## Publishing
 
 First published on Dec 23, 2026 (commits 67ef5ea and ae9e11a on `main`): the home page and all three products went to products.sima.sa, and Kunooz came off packages.sima.sa. **Every later update also needs Fadi's «ارفعها».** To publish one:
