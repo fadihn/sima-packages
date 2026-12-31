@@ -96,7 +96,7 @@ footer a{display:inline-block;padding:8px;text-decoration:none;color:var(--gold)
 <body class="stage">
 <header><div class="wrap">
 <a class="logo" href="https://www.sima.sa" aria-label="SIMA"><img src="img/logo.svg" alt="" width="130" height="42"></a>
-<div class="hd"><a class="btn line" id="lng" href="#en">English</a><a class="btn line wa" data-wa data-k="ask">تواصل معنا عبر واتساب</a></div>
+<div class="hd"><a class="btn line nmh" data-nomas href="https://products.sima.sa/nomas/?lang=ar" data-ar="كتالوج نوماس" data-en="Nomas catalog">كتالوج نوماس</a><a class="btn line" id="lng" href="#en">English</a><a class="btn line wa" data-wa data-k="ask">تواصل معنا عبر واتساب</a></div>
 </div></header>
 
 <main id="home">
@@ -118,6 +118,27 @@ footer a{display:inline-block;padding:8px;text-decoration:none;color:var(--gold)
 </div></section>
 </main>
 
+<!-- nomas --><style>
+.nm{padding-block:clamp(26px,4vw,48px)}
+.nm .in{display:flex;align-items:center;gap:clamp(18px,3vw,34px);background:#12284a;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4vw,28px) clamp(18px,3vw,36px);color:var(--ink);text-align:start}
+.nm img{display:block;height:auto;border-radius:6px}
+.nm .cv{width:112px;flex:none;box-shadow:0 12px 30px rgba(0,0,0,.45);transform:rotate(-3deg)}
+.nm .t{flex:1}.nm small{display:block;color:#f6b061;font-size:14px;font-weight:700}
+.nm h2{font-size:clamp(22px,2.4vw,28px)!important;margin:2px 0 4px}
+.nm p{margin:0;color:var(--mute);font-size:16px;max-width:34em}
+.nm .btn{flex:none}
+.nm.big .cv{width:clamp(150px,17vw,200px)}
+.nm.big .t .btn{margin-top:20px}
+.nm .pics{display:flex;gap:12px;flex:0 1 420px}.nm .pics img{flex:1 1 0;width:0;border-radius:10px}
+@media(max-width:860px){.nm.big .in{flex-wrap:wrap}.nm.big .cv{width:112px}.nm.big .t{flex:1 1 130px}.nm .pics{flex:1 1 100%}}
+@media(max-width:700px){.nm:not(.big) .in{flex-wrap:wrap}.nm:not(.big) .cv{width:84px}.nm:not(.big) .btn{flex:1 1 100%}.hd .nmh{padding-inline:12px}.hd .nmh.small{display:none}}
+@media(max-width:380px){.hd{gap:6px}.hd .btn{padding-inline:10px}}
+</style>
+<section class="sec nm big"><div class="wrap"><div class="in"><img class="cv" src="img/nomas-cover.webp" alt="" width="400" height="565" loading="lazy"><div class="t"><small data-ar="كتالوج 2027" data-en="2027 catalog">كتالوج 2027</small><h2 data-ar="كتالوج نوماس" data-en="Nomas catalog">كتالوج نوماس</h2><p data-ar="دروع وهدايا تذكارية من تصميم سمة وتصنيعها." data-en="Trophies and souvenirs, designed and made by SIMA.">دروع وهدايا تذكارية من تصميم سمة وتصنيعها.</p><a class="btn line" data-nomas href="https://products.sima.sa/nomas/?lang=ar" data-ar="تصفّح الكتالوج" data-en="Browse the catalog">تصفّح الكتالوج</a></div><div class="pics"><img src="img/nomas-S-19061.webp" alt="" width="360" height="508" loading="lazy"><img src="img/nomas-S-19020.webp" alt="" width="360" height="508" loading="lazy"><img src="img/nomas-S-19225.webp" alt="" width="360" height="508" loading="lazy"></div></div></div></section>
+<script>{const f=()=>{const l=/(^#|-)en$/.test(location.hash)?'en':'ar',live=location.hostname==='products.sima.sa';
+document.querySelectorAll('[data-nomas]').forEach(a=>{a.href=(live?'':'https://products.sima.sa')+'/nomas/?lang='+l;if(!live){a.target='_blank';a.rel='noopener'}});
+document.querySelectorAll('.nmh,.nm [data-ar]').forEach(e=>e.textContent=e.dataset[l])};addEventListener('hashchange',f);f()}</script>
+<!-- /nomas -->
 <section class="sec"><div class="wrap"><div class="store">
 <div><h2 data-k="store">بقية منتجاتنا في المتجر</h2><p class="lead" data-k="storeT">تجد الكتالوج الكامل لمنتجات سمة في متجرنا الإلكتروني.</p></div>
 <a class="btn line" href="https://www.simagifts.com" target="_blank" rel="noopener" data-k="storeC">زيارة المتجر</a>
